@@ -1,0 +1,1633 @@
+﻿
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explore the beautiful spaces, rooms and experiences at HOTEL.">
+    <title>Gallery | HOTEL</title>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
+
+        :root {
+            --paper: #f8f7f3;
+            --white: #fff;
+            --ink: #292b24;
+            --muted: #77796f;
+            --olive: #626c58;
+            --gold: #ae916a;
+            --line: #e9e6de;
+            --serif: 'Playfair Display', Georgia, serif;
+            --sans: 'DM Sans', Arial, sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--paper);
+            color: var(--ink);
+            font-family: var(--sans);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body.lightbox-open {
+            overflow: hidden;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button {
+            font: inherit;
+        }
+
+        img {
+            display: block;
+            max-width: 100%;
+        }
+
+        .container {
+            width: min(1280px, calc(100% - 80px));
+            margin: auto;
+        }
+
+        /* HEADER */
+
+        .header {
+            height: 84px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(248,247,243,.96);
+            backdrop-filter: blur(18px);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .header-inner {
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-family: var(--serif);
+            font-size: 28px;
+            font-weight: 600;
+            letter-spacing: -.8px;
+        }
+
+        .logo span {
+            color: var(--gold);
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            gap: 31px;
+        }
+
+        .nav a {
+            font-size: 13px;
+            color: #686960;
+            transition: color .2s;
+        }
+
+        .nav a:hover,
+        .nav a.active {
+            color: var(--gold);
+        }
+
+        .pill-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            min-height: 46px;
+            padding: 0 24px;
+            border-radius: 50px;
+            background: var(--olive);
+            color: white;
+            font-size: 12px;
+            font-weight: 600;
+            border: 0;
+            transition: background .2s;
+        }
+
+        .pill-button:hover {
+            background: #4f5947;
+        }
+
+        .pill-button svg {
+            width: 17px;
+            height: 17px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.7;
+        }
+
+        .mobile-toggle {
+            display: none;
+            border: 0;
+            background: transparent;
+            padding: 8px;
+            cursor: pointer;
+        }
+
+        .mobile-toggle svg {
+            width: 24px;
+            height: 24px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.7;
+        }
+
+        /* INTRO */
+
+        .intro {
+            padding: 85px 0 55px;
+            text-align: center;
+        }
+
+        .eyebrow {
+            color: var(--olive);
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .intro h1 {
+            font-family: var(--serif);
+            font-size: clamp(48px, 6vw, 76px);
+            font-weight: 400;
+            line-height: 1.14;
+            letter-spacing: -2px;
+            margin-top: 22px;
+        }
+
+        .intro h1 em {
+            color: var(--gold);
+            font-weight: 400;
+        }
+
+        .intro-description {
+            max-width: 590px;
+            margin: 22px auto 0;
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.9;
+        }
+
+        .breadcrumb {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 11px;
+            margin-top: 26px;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .breadcrumb a:hover {
+            color: var(--gold);
+        }
+
+        .breadcrumb svg {
+            width: 14px;
+            height: 14px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.7;
+        }
+
+        /* GALLERY SECTION */
+
+        .gallery-section {
+            padding: 35px 0 105px;
+        }
+
+        .gallery-toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            padding-bottom: 27px;
+            margin-bottom: 29px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 9px;
+        }
+
+        .filter-button {
+            border: 1px solid var(--line);
+            background: transparent;
+            color: #66675e;
+            border-radius: 50px;
+            padding: 11px 19px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: background .2s, color .2s, border-color .2s;
+        }
+
+        .filter-button:hover,
+        .filter-button.active {
+            background: var(--olive);
+            color: white;
+            border-color: var(--olive);
+        }
+
+        .gallery-count {
+            color: var(--muted);
+            font-size: 12px;
+            white-space: nowrap;
+        }
+
+        /* MASONRY-STYLE GRID */
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            grid-auto-rows: 215px;
+            grid-auto-flow: dense;
+            gap: 17px;
+        }
+
+        .gallery-item {
+            min-width: 0;
+            min-height: 0;
+            position: relative;
+            overflow: hidden;
+            border-radius: 13px;
+            background: #e8e5dc;
+            border: 1px solid transparent;
+            cursor: pointer;
+            text-align: left;
+            transition: border-color .2s;
+        }
+
+        .gallery-item:hover {
+            border-color: #c9c2b4;
+        }
+
+        .gallery-item:first-child {
+            grid-column: span 2;
+            grid-row: span 2;
+        }
+
+        .gallery-item:nth-child(5) {
+            grid-column: span 2;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            inset: auto 0 0;
+            padding: 42px 20px 19px;
+            background: linear-gradient(
+                transparent,
+                rgba(25,28,22,.66)
+            );
+            color: white;
+            pointer-events: none;
+        }
+
+        .gallery-category {
+            display: block;
+            color: #e6d6b9;
+            font-size: 9px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 7px;
+        }
+
+        .gallery-title {
+            display: block;
+            font-family: var(--serif);
+            font-size: 21px;
+            font-weight: 400;
+        }
+
+        .gallery-view-icon {
+            position: absolute;
+            right: 16px;
+            top: 16px;
+            width: 39px;
+            height: 39px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 50%;
+            background: rgba(255,255,255,.92);
+            color: #35392f;
+            pointer-events: none;
+        }
+
+        .gallery-view-icon svg {
+            width: 17px;
+            height: 17px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.6;
+        }
+
+        .gallery-item[hidden] {
+            display: none;
+        }
+
+        /* LIGHTBOX */
+
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 55px 75px;
+            background: rgba(19,21,17,.96);
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity .25s, visibility .25s;
+        }
+
+        .lightbox.open {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .lightbox-content {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 0;
+        }
+
+        .lightbox-image-wrap {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex: 1;
+            min-height: 0;
+            width: 100%;
+        }
+
+        .lightbox-image {
+            max-width: 100%;
+            max-height: 100%;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            border-radius: 5px;
+            user-select: none;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            right: 0;
+            top: -42px;
+            width: 44px;
+            height: 44px;
+            border: 1px solid rgba(255,255,255,.23);
+            border-radius: 50%;
+            background: transparent;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .lightbox-close svg,
+        .lightbox-nav svg {
+            width: 20px;
+            height: 20px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.6;
+        }
+
+        .lightbox-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 48px;
+            height: 48px;
+            border: 1px solid rgba(255,255,255,.25);
+            border-radius: 50%;
+            background: rgba(255,255,255,.08);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .lightbox-prev {
+            left: -65px;
+        }
+
+        .lightbox-next {
+            right: -65px;
+        }
+
+        .lightbox-nav:hover,
+        .lightbox-close:hover {
+            background: rgba(255,255,255,.17);
+        }
+
+        .lightbox-caption {
+            padding-top: 20px;
+            color: white;
+            font-family: var(--serif);
+            font-size: 22px;
+            text-align: center;
+        }
+
+        .lightbox-counter {
+            margin-top: 8px;
+            color: #c1c1b9;
+            font-size: 12px;
+        }
+
+        /* CTA */
+
+        .cta-section {
+            padding: 0 0 105px;
+        }
+
+        .cta {
+            padding: 75px 30px;
+            border-radius: 19px;
+            text-align: center;
+            color: white;
+            background:
+                linear-gradient(rgba(35,40,31,.66),rgba(35,40,31,.77)),
+                url("{% static 'images/Gemini_Generated_Image_sppw5gsppw5gsppw.jpeg' %}") center / cover;
+        }
+
+        .cta .eyebrow {
+            color: #e0cfb2;
+        }
+
+        .cta h2 {
+            font-family: var(--serif);
+            font-size: clamp(36px, 5vw, 55px);
+            font-weight: 400;
+            line-height: 1.2;
+            margin-top: 20px;
+        }
+
+        .cta p {
+            max-width: 490px;
+            margin: 18px auto 28px;
+            color: rgba(255,255,255,.85);
+            font-size: 14px;
+            line-height: 1.9;
+        }
+
+        .cta-button {
+            min-height: 49px;
+            padding: 0 25px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            border-radius: 50px;
+            background: #f5f2e9;
+            color: #343a30;
+            font-size: 12px;
+            font-weight: 600;
+            transition: background .2s;
+        }
+
+        .cta-button:hover {
+            background: white;
+        }
+
+        .cta-button svg {
+            width: 16px;
+            height: 16px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.7;
+        }
+
+        /* FOOTER */
+
+        .footer {
+            background: #292e26;
+            color: white;
+            padding: 60px 0 25px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.6fr 1fr 1fr 1fr;
+            gap: 35px;
+            padding-bottom: 45px;
+        }
+
+        .footer-logo {
+            font-family: var(--serif);
+            font-size: 29px;
+            margin-bottom: 15px;
+        }
+
+        .footer-logo span {
+            color: #c1a47b;
+        }
+
+        .footer-description {
+            max-width: 290px;
+            color: #c4c6bc;
+            font-size: 12px;
+            line-height: 1.9;
+        }
+
+        .footer-title {
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 19px;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .footer-links a {
+            color: #c4c6bc;
+            font-size: 12px;
+            transition: color .2s;
+        }
+
+        .footer-links a:hover {
+            color: #d7bd98;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,.14);
+            padding-top: 22px;
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            color: #c4c6bc;
+            font-size: 11px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 1050px) {
+            .container {
+                width: calc(100% - 48px);
+            }
+
+            .nav {
+                gap: 18px;
+            }
+
+            .gallery-grid {
+                grid-auto-rows: 190px;
+                gap: 13px;
+            }
+
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 760px) {
+            .header {
+                height: 73px;
+            }
+
+            .container {
+                width: calc(100% - 36px);
+            }
+
+            .mobile-toggle {
+                display: block;
+            }
+
+            .nav {
+                display: none;
+                position: absolute;
+                top: 73px;
+                left: 0;
+                right: 0;
+                padding: 25px;
+                background: var(--paper);
+                border-bottom: 1px solid var(--line);
+                flex-direction: column;
+                align-items: stretch;
+                gap: 22px;
+            }
+
+            .nav.open {
+                display: flex;
+            }
+
+            .nav a {
+                font-size: 14px;
+            }
+
+            .header .pill-button {
+                min-height: 41px;
+                padding: 0 16px;
+            }
+
+            .intro {
+                padding: 65px 0 45px;
+            }
+
+            .intro h1 {
+                font-size: 57px;
+                letter-spacing: -1px;
+            }
+
+            .gallery-toolbar {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                grid-auto-rows: 200px;
+                gap: 12px;
+            }
+
+            .gallery-item:first-child {
+                grid-column: span 2;
+                grid-row: span 2;
+            }
+
+            .gallery-item:nth-child(5) {
+                grid-column: span 2;
+            }
+
+            .gallery-section {
+                padding-bottom: 75px;
+            }
+
+            .lightbox {
+                padding: 55px 25px;
+            }
+
+            .lightbox-prev {
+                left: -5px;
+            }
+
+            .lightbox-next {
+                right: -5px;
+            }
+
+            .lightbox-nav {
+                width: 42px;
+                height: 42px;
+            }
+
+            .lightbox-close {
+                right: 0;
+                top: -42px;
+            }
+
+            .cta-section {
+                padding-bottom: 75px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logo {
+                font-size: 24px;
+            }
+
+            .header .pill-button {
+                min-height: 39px;
+                padding: 0 13px;
+                font-size: 10px;
+            }
+
+            .intro {
+                padding: 51px 0 40px;
+            }
+
+            .intro h1 {
+                font-size: 46px;
+            }
+
+            .intro-description {
+                font-size: 13px;
+            }
+
+            .filters {
+                gap: 7px;
+            }
+
+            .filter-button {
+                padding: 10px 13px;
+                font-size: 11px;
+            }
+
+            .gallery-grid {
+                grid-auto-rows: 155px;
+                gap: 9px;
+            }
+
+            .gallery-title {
+                font-size: 16px;
+            }
+
+            .gallery-overlay {
+                padding: 30px 12px 12px;
+            }
+
+            .gallery-category {
+                font-size: 8px;
+            }
+
+            .gallery-view-icon {
+                width: 33px;
+                height: 33px;
+                top: 9px;
+                right: 9px;
+            }
+
+            .lightbox {
+                padding: 55px 14px;
+            }
+
+            .lightbox-prev {
+                left: 0;
+            }
+
+            .lightbox-next {
+                right: 0;
+            }
+
+            .lightbox-caption {
+                font-size: 19px;
+            }
+
+            .cta {
+                padding: 58px 20px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 30px 18px;
+            }
+
+            .footer-grid > div:first-child {
+                grid-column: 1 / -1;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                line-height: 1.8;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                scroll-behavior: auto !important;
+                transition-duration: .01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="header">
+    <div class="container header-inner">
+
+        <a href="{% url 'landingpage' %}" class="logo">
+            HOTEL<span>.</span>
+        </a>
+
+        <nav class="nav" id="mainNav">
+            <a href="{% url 'landingpage' %}">Home</a>
+            <a href="{% url 'rooms' %}">Rooms</a>
+            <a href="{% url 'experiences' %}">Experiences</a>
+            <a href="{% url 'gallery' %}" class="active">Gallery</a>
+            <a href="{% url 'about' %}">About</a>
+            <a href="{% url 'contact' %}">Contact</a>
+        </nav>
+
+        <div style="display:flex;align-items:center;gap:13px">
+            <a href="{% url 'dashboard' %}" class="pill-button">
+                Book Your Stay
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 12h14M13 5l7 7-7 7"/>
+                </svg>
+            </a>
+
+            <button class="mobile-toggle" id="mobileToggle" aria-label="Open navigation" aria-expanded="false">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M3 7h18M3 12h18M3 17h18"/>
+                </svg>
+            </button>
+        </div>
+
+    </div>
+</header>
+
+
+<main>
+
+    <section class="intro">
+        <div class="container">
+
+            <div class="eyebrow">A Visual Journey</div>
+
+            <h1>
+                Moments & <em>Memories</em>
+            </h1>
+
+            <p class="intro-description">
+                Explore the spaces, details and experiences
+                that make every stay special. Take a closer
+                look at the world of HOTEL.
+            </p>
+
+            <div class="breadcrumb">
+                <a href="{% url 'landingpage' %}">Home</a>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="m9 18 6-6-6-6"/>
+                </svg>
+                <span>Gallery</span>
+            </div>
+
+        </div>
+    </section>
+
+
+    <section class="gallery-section">
+        <div class="container">
+
+            <div class="gallery-toolbar">
+
+                <div class="filters" role="group" aria-label="Filter gallery">
+                    <button class="filter-button active" data-filter="all" aria-pressed="true">All Photos</button>
+                    <button class="filter-button" data-filter="rooms" aria-pressed="false">Rooms</button>
+                    <button class="filter-button" data-filter="architecture" aria-pressed="false">Architecture</button>
+                    <button class="filter-button" data-filter="dining" aria-pressed="false">Dining</button>
+                    <button class="filter-button" data-filter="wellness" aria-pressed="false">Wellness</button>
+                </div>
+
+                <span class="gallery-count" id="galleryCount" aria-live="polite">11 photographs</span>
+
+            </div>
+
+
+            <div class="gallery-grid" id="galleryGrid">
+
+                <button class="gallery-item" type="button"
+                        data-category="architecture"
+                        data-title="Hotel Exterior"
+                        data-gallery-item
+                        aria-label="View Hotel Exterior photograph">
+                    <img src="{% static 'images/Gemini_Generated_Image_5vjime5vjime5vji.jpeg' %}" alt="Hotel exterior architecture" loading="eager">
+                    <span class="gallery-view-icon">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="10.8" cy="10.8" r="6.8"/>
+                            <path d="m16 16 5 5M10.8 7.5v6.6M7.5 10.8h6.6"/>
+                        </svg>
+                    </span>
+                    <span class="gallery-overlay">
+                        <span class="gallery-category">Architecture</span>
+                        <span class="gallery-title">A Beautiful Arrival</span>
+                    </span>
+                </button>
+
+
+                <button class="gallery-item" type="button"
+                        data-category="architecture"
+                        data-title="Hotel Interior"
+                        data-gallery-item
+                        aria-label="View Hotel Interior photograph">
+                    <img src="{% static 'images/Gemini_Generated_Image_9i2jo09i2jo09i2j.jpeg' %}" alt="Elegant hotel interior" loading="lazy">
+                    <span class="gallery-view-icon">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="10.8" cy="10.8" r="6.8"/>
+                            <path d="m16 16 5 5M10.8 7.5v6.6M7.5 10.8h6.6"/>
+                        </svg>
+                    </span>
+                    <span class="gallery-overlay">
+                        <span class="gallery-category">Interiors</span>
+                        <span class="gallery-title">Thoughtful Details</span>
+                    </span>
+                </button>
+
+
+                <button class="gallery-item" type="button"
+                        data-category="rooms"
+                        data-title="Standard Room"
+                        data-gallery-item
+                        aria-label="View Standard Room photograph">
+                    <img src="{% static 'images/Gemini_Generated_Image_67rx1367rx1367rx.jpeg' %}" alt="Standard room" loading="lazy">
+                    <span class="gallery-view-icon">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="10.8" cy="10.8" r="6.8"/>
+                            <path d="m16 16 5 5M10.8 7.5v6.6M7.5 10.8h6.6"/>
+                        </svg>
+                    </span>
+                    <span class="gallery-overlay">
+                        <span class="gallery-category">Rooms</span>
+                        <span class="gallery-title">Standard Room</span>
+                    </span>
+                </button>
+
+
+                <button class="gallery-item" type="button"
+                        data-category="rooms"
+                        data-title="Deluxe Room"
+                        data-gallery-item
+                        aria-label="View Deluxe Room photograph">
+                    <img src="{% static 'images/Gemini_Generated_Image_ax9g6max9g6max9g.jpeg' %}" alt="Deluxe room" loading="lazy">
+                    <span class="gallery-view-icon">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="10.8" cy="10.8" r="6.8"/>
+                            <path d="m16 16 5 5M10.8 7.5v6.6M7.5 10.8h6.6"/>
+                        </svg>
+                    </span>
+                    <span class="gallery-overlay">
+                        <span class="gallery-category">Rooms</span>
+                        <span class="gallery-title">Deluxe Room</span>
+                    </span>
+                </button>
+
+
+                <button class="gallery-item" type="button"
+                        data-category="rooms"
+                        data-title="Executive Suite"
+                        data-gallery-item
+                        aria-label="View Executive Suite photograph">
+                    <img src="{% static 'images/Gemini_Generated_Image_cga1t7cga1t7cga1.jpeg' %}" alt="Executive suite" loading="lazy">
+                    <span class="gallery-view-icon">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="10.8" cy="10.8" r="6.8"/>
+                            <path d="m16 16 5 5M10.8 7.5v6.6M7.5 10.8h6.6"/>
+                        </svg>
+                    </span>
+                    <span class="gallery-overlay">
+                        <span class="gallery-category">Rooms</span>
+                        <span class="gallery-title">Executive Suite</span>
+                    </span>
+                </button>
+
+
+                <button class="gallery-item" type="button"
+                        data-category="wellness"
+                        data-title="Swimming Pool"
+                        data-gallery-item
+                        aria-label="View Swimming Pool photograph">
+                    <img src="{% static 'images/Gemini_Generated_Image_d5gpofd5gpofd5gp.jpeg' %}" alt="Swimming pool" loading="lazy">
+                    <span class="gallery-view-icon">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="10.8" cy="10.8" r="6.8"/>
+                            <path d="m16 16 5 5M10.8 7.5v6.6M7.5 10.8h6.6"/>
+                        </svg>
+                    </span>
+                    <span class="gallery-overlay">
+                        <span class="gallery-category">Wellness</span>
+                        <span class="gallery-title">Swimming Pool</span>
+                    </span>
+                </button>
+
+
+                <button class="gallery-item" type="button"
+                        data-category="dining"
+                        data-title="Restaurant"
+                        data-gallery-item
+                        aria-label="View Restaurant photograph">
+                    <img src="{% static 'images/Gemini_Generated_Image_esgs51esgs51esgs.jpeg' %}" alt="Restaurant interior" loading="lazy">
+                    <span class="gallery-view-icon">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="10.8" cy="10.8" r="6.8"/>
+                            <path d="m16 16 5 5M10.8 7.5v6.6M7.5 10.8h6.6"/>
+                        </svg>
+                    </span>
+                    <span class="gallery-overlay">
+                        <span class="gallery-category">Dining</span>
+                        <span class="gallery-title">Restaurant</span>
+                    </span>
+                </button>
+
+
+                <button class="gallery-item" type="button"
+                        data-category="wellness"
+                        data-title="Spa & Wellness"
+                        data-gallery-item
+                        aria-label="View Spa and Wellness photograph">
+                    <img src="{% static 'images/Gemini_Generated_Image_gg82tvgg82tvgg82.jpeg' %}" alt="Spa and wellness" loading="lazy">
+                    <span class="gallery-view-icon">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="10.8" cy="10.8" r="6.8"/>
+                            <path d="m16 16 5 5M10.8 7.5v6.6M7.5 10.8h6.6"/>
+                        </svg>
+                    </span>
+                    <span class="gallery-overlay">
+                        <span class="gallery-category">Wellness</span>
+                        <span class="gallery-title">Spa & Wellness</span>
+                    </span>
+                </button>
+
+
+                <button class="gallery-item" type="button"
+                        data-category="architecture"
+                        data-title="Hotel Architecture"
+                        data-gallery-item
+                        aria-label="View Hotel Architecture photograph">
+                    <img src="{% static 'images/Gemini_Generated_Image_hdwgxphdwgxphdwg.jpeg' %}" alt="Hotel architecture" loading="lazy">
+                    <span class="gallery-view-icon">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="10.8" cy="10.8" r="6.8"/>
+                            <path d="m16 16 5 5M10.8 7.5v6.6M7.5 10.8h6.6"/>
+                        </svg>
+                    </span>
+                    <span class="gallery-overlay">
+                        <span class="gallery-category">Architecture</span>
+                        <span class="gallery-title">The Exterior</span>
+                    </span>
+                </button>
+
+
+                <button class="gallery-item" type="button"
+                        data-category="architecture"
+                        data-title="Grand Lobby"
+                        data-gallery-item
+                        aria-label="View Grand Lobby photograph">
+                    <img src="{% static 'images/Gemini_Generated_Image_nmgq1bnmgq1bnmgq.jpeg' %}" alt="Grand hotel lobby" loading="lazy">
+                    <span class="gallery-view-icon">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="10.8" cy="10.8" r="6.8"/>
+                            <path d="m16 16 5 5M10.8 7.5v6.6M7.5 10.8h6.6"/>
+                        </svg>
+                    </span>
+                    <span class="gallery-overlay">
+                        <span class="gallery-category">Interiors</span>
+                        <span class="gallery-title">Grand Lobby</span>
+                    </span>
+                </button>
+
+
+                <button class="gallery-item" type="button"
+                        data-category="architecture"
+                        data-title="Outdoor Spaces"
+                        data-gallery-item
+                        aria-label="View Outdoor Spaces photograph">
+                    <img src="{% static 'images/Gemini_Generated_Image_sppw5gsppw5gsppw.jpeg' %}" alt="Hotel outdoor spaces" loading="lazy">
+                    <span class="gallery-view-icon">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="10.8" cy="10.8" r="6.8"/>
+                            <path d="m16 16 5 5M10.8 7.5v6.6M7.5 10.8h6.6"/>
+                        </svg>
+                    </span>
+                    <span class="gallery-overlay">
+                        <span class="gallery-category">Architecture</span>
+                        <span class="gallery-title">Outdoor Spaces</span>
+                    </span>
+                </button>
+
+            </div>
+
+        </div>
+    </section>
+
+
+    <section class="cta-section">
+        <div class="container">
+
+            <div class="cta">
+                <div class="eyebrow">Experience It Yourself</div>
+
+                <h2>
+                    Some places are<br>
+                    better experienced.
+                </h2>
+
+                <p>
+                    Discover our accommodation and
+                    find the perfect space for your
+                    next memorable stay.
+                </p>
+
+                <a href="{% url 'rooms' %}" class="cta-button">
+                    Explore Rooms
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M5 12h14M13 5l7 7-7 7"/>
+                    </svg>
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+</main>
+
+
+<footer class="footer">
+    <div class="container">
+
+        <div class="footer-grid">
+
+            <div>
+                <div class="footer-logo">HOTEL<span>.</span></div>
+                <p class="footer-description">
+                    Thoughtful hospitality, beautifully designed
+                    spaces and memorable experiences for every guest.
+                </p>
+            </div>
+
+            <div>
+                <h3 class="footer-title">Explore</h3>
+                <div class="footer-links">
+                    <a href="{% url 'landingpage' %}">Home</a>
+                    <a href="{% url 'rooms' %}">Rooms & Suites</a>
+                    <a href="{% url 'experiences' %}">Experiences</a>
+                    <a href="{% url 'gallery' %}">Gallery</a>
+                </div>
+            </div>
+
+            <div>
+                <h3 class="footer-title">Discover</h3>
+                <div class="footer-links">
+                    <a href="{% url 'about' %}">About Us</a>
+                    <a href="{% url 'offers' %}">Special Offers</a>
+                    <a href="{% url 'contact' %}">Contact</a>
+                </div>
+            </div>
+
+            <div>
+                <h3 class="footer-title">Reservations</h3>
+                <div class="footer-links">
+                    <a href="{% url 'dashboard' %}">Book Your Stay</a>
+                    <a href="{% url 'contact' %}">Get in Touch</a>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <span>© 2026 HOTEL. All rights reserved.</span>
+            <span>Designed for exceptional stays.</span>
+        </div>
+
+    </div>
+</footer>
+
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" aria-hidden="true">
+
+    <div class="lightbox-content">
+
+        <div class="lightbox-image-wrap">
+
+            <button class="lightbox-close" id="lightboxClose" aria-label="Close gallery">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="m18 6-12 12M6 6l12 12"/>
+                </svg>
+            </button>
+
+            <button class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Previous photo">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="m15 18-6-6 6-6"/>
+                </svg>
+            </button>
+
+            <img class="lightbox-image" id="lightboxImage" src="" alt="">
+
+            <button class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Next photo">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="m9 18 6-6-6-6"/>
+                </svg>
+            </button>
+
+        </div>
+
+        <div class="lightbox-caption" id="lightboxCaption"></div>
+        <div class="lightbox-counter" id="lightboxCounter"></div>
+
+    </div>
+
+</div>
+
+
+<script>
+    const mobileToggle = document.getElementById('mobileToggle');
+    const mainNav = document.getElementById('mainNav');
+
+    mobileToggle.addEventListener('click', () => {
+        const isOpen = mainNav.classList.toggle('open');
+        mobileToggle.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    mainNav.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+            mainNav.classList.remove('open');
+            mobileToggle.setAttribute('aria-expanded', 'false');
+        });
+    });
+
+
+    const galleryGrid = document.getElementById('galleryGrid');
+    const galleryCount = document.getElementById('galleryCount');
+    const filterButtons = document.querySelectorAll('.filter-button');
+
+    const galleryItems = [...document.querySelectorAll('[data-gallery-item]')];
+
+    let filteredItems = [...galleryItems];
+
+    filterButtons.forEach(button => {
+        button.addEventListener('click', () => {
+            const category = button.dataset.filter;
+
+            filterButtons.forEach(item => {
+                const active = item === button;
+                item.classList.toggle('active', active);
+                item.setAttribute('aria-pressed', String(active));
+            });
+
+            filteredItems = galleryItems.filter(item => {
+                const visible =
+                    category === 'all' ||
+                    item.dataset.category === category;
+
+                item.hidden = !visible;
+                return visible;
+            });
+
+            galleryCount.textContent =
+                `${filteredItems.length} photographs`;
+        });
+    });
+
+
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImage = document.getElementById('lightboxImage');
+    const lightboxCaption = document.getElementById('lightboxCaption');
+    const lightboxCounter = document.getElementById('lightboxCounter');
+
+    const closeButton = document.getElementById('lightboxClose');
+    const prevButton = document.getElementById('lightboxPrev');
+    const nextButton = document.getElementById('lightboxNext');
+
+    let currentIndex = 0;
+    let previousFocus = null;
+
+    function renderLightbox() {
+        const item = filteredItems[currentIndex];
+        if (!item) return;
+
+        const img = item.querySelector('img');
+
+        lightboxImage.src = img.src;
+        lightboxImage.alt = img.alt;
+        lightboxCaption.textContent = item.dataset.title;
+
+        lightboxCounter.textContent =
+            `${currentIndex + 1} / ${filteredItems.length}`;
+    }
+
+    function openLightbox(item) {
+        const index = filteredItems.indexOf(item);
+        if (index < 0) return;
+
+        currentIndex = index;
+        previousFocus = document.activeElement;
+
+        renderLightbox();
+
+        lightbox.classList.add('open');
+        lightbox.setAttribute('aria-hidden', 'false');
+
+        document.body.classList.add('lightbox-open');
+        closeButton.focus({ preventScroll: true });
+    }
+
+    function closeLightbox() {
+        lightbox.classList.remove('open');
+        lightbox.setAttribute('aria-hidden', 'true');
+
+        document.body.classList.remove('lightbox-open');
+
+        lightboxImage.removeAttribute('src');
+
+        previousFocus?.focus({ preventScroll: true });
+    }
+
+    function navigateLightbox(direction) {
+        if (!filteredItems.length) return;
+
+        currentIndex =
+            (currentIndex + direction + filteredItems.length) %
+            filteredItems.length;
+
+        renderLightbox();
+    }
+
+    galleryGrid.addEventListener('click', event => {
+        const item = event.target.closest('[data-gallery-item]');
+
+        if (item && !item.hidden) {
+            openLightbox(item);
+        }
+    });
+
+    closeButton.addEventListener('click', closeLightbox);
+
+    prevButton.addEventListener('click', () => {
+        navigateLightbox(-1);
+    });
+
+    nextButton.addEventListener('click', () => {
+        navigateLightbox(1);
+    });
+
+    lightbox.addEventListener('click', event => {
+        if (event.target === lightbox) {
+            closeLightbox();
+        }
+    });
+
+    document.addEventListener('keydown', event => {
+        if (!lightbox.classList.contains('open')) return;
+
+        if (event.key === 'Escape') {
+            closeLightbox();
+        }
+
+        if (event.key === 'ArrowLeft') {
+            navigateLightbox(-1);
+        }
+
+        if (event.key === 'ArrowRight') {
+            navigateLightbox(1);
+        }
+    });
+
+    let touchStartX = 0;
+
+    lightboxImage.addEventListener('touchstart', event => {
+        touchStartX = event.changedTouches[0].clientX;
+    }, { passive: true });
+
+    lightboxImage.addEventListener('touchend', event => {
+        const difference =
+            event.changedTouches[0].clientX - touchStartX;
+
+        if (Math.abs(difference) > 55) {
+            navigateLightbox(difference < 0 ? 1 : -1);
+        }
+    }, { passive: true });
+</script>
+
+<script>
+(function(){
+  if (window.__hotelLangLoaded) return;
+  window.__hotelLangLoaded = true;
+
+  const DICT = [
+    {en:"Home", uz:"Bosh sahifa", ru:"Главная"},
+    {en:"Rooms", uz:"Xonalar", ru:"Номера"},
+    {en:"Rooms & Suites", uz:"Xonalar va Suitlar", ru:"Номера и Люксы"},
+    {en:"Experiences", uz:"Imkoniyatlar", ru:"Впечатления"},
+    {en:"Gallery", uz:"Galereya", ru:"Галерея"},
+    {en:"About", uz:"Biz haqimizda", ru:"О нас"},
+    {en:"About Us", uz:"Biz haqimizda", ru:"О нас"},
+    {en:"Contact", uz:"Aloqa", ru:"Контакты"},
+    {en:"Offers", uz:"Takliflar", ru:"Предложения"},
+    {en:"Special Offers", uz:"Maxsus takliflar", ru:"Специальные предложения"},
+    {en:"Sign in", uz:"Kirish", ru:"Войти"},
+    {en:"Sign up", uz:"Ro'yxatdan o'tish", ru:"Регистрация"},
+    {en:"Dashboard", uz:"Kabinet", ru:"Кабинет"},
+    {en:"Sign out", uz:"Chiqish", ru:"Выйти"},
+    {en:"Explore", uz:"Sayt bo‘ylab", ru:"Навигация"},
+    {en:"Discover", uz:"Kashf eting", ru:"Откройте"},
+    {en:"Account", uz:"Hisob", ru:"Аккаунт"},
+    {en:"Get in touch", uz:"Bog‘lanish", ru:"Связаться"},
+    {en:"All rights reserved.", uz:"Barcha huquqlar himoyalangan.", ru:"Все права защищены."},
+    {en:"Designed for exceptional stays.", uz:"Ajoyib dam olish uchun yaratilgan.", ru:"Создано для исключительного отдыха."},
+    {en:"Account access", uz:"Hisobga kirish", ru:"Доступ к аккаунту"},
+    {en:"ACCOUNT ACCESS", uz:"HISOBGA KIRISH", ru:"ДОСТУП К АККАУНТУ"},
+    {en:"Enter your username and password to open your dashboard.", uz:"Kabinetga kirish uchun login va parolni kiriting.", ru:"Введите логин и пароль, чтобы открыть кабинет."},
+    {en:"Username", uz:"Login", ru:"Логин"},
+    {en:"USERNAME", uz:"LOGIN", ru:"ЛОГИН"},
+    {en:"Password", uz:"Parol", ru:"Пароль"},
+    {en:"PASSWORD", uz:"PAROL", ru:"ПАРОЛЬ"},
+    {en:"Enter your username", uz:"Loginni kiriting", ru:"Введите логин"},
+    {en:"Enter your password", uz:"Parolni kiriting", ru:"Введите пароль"},
+    {en:"SIGN IN", uz:"KIRISH", ru:"ВОЙТИ"},
+    {en:"Don’t have an account?", uz:"Hisobingiz yo‘qmi?", ru:"Нет аккаунта?"},
+    {en:"Don't have an account?", uz:"Hisobingiz yo‘qmi?", ru:"Нет аккаунта?"},
+    {en:"← Back to home", uz:"← Bosh sahifaga", ru:"← На главную"},
+    {en:"WELCOME BACK", uz:"XUSH KELIBSIZ", ru:"С ВОЗВРАЩЕНИЕМ"},
+    {en:"Welcome back", uz:"Xush kelibsiz", ru:"С возвращением"},
+    {en:"Sign in to manage your reservations and continue planning a more considered stay.", uz:"Bronlaringizni boshqarish va sayohatni rejalashtirish uchun kiring.", ru:"Войдите, чтобы управлять бронями и планировать поездку."},
+    {en:"Join us", uz:"Bizga qo‘shiling", ru:"Присоединяйтесь"},
+    {en:"JOIN US", uz:"BIZGA QO‘SHILING", ru:"ПРИСОЕДИНЯЙТЕСЬ"},
+    {en:"Save your details, explore rooms and manage your stays from one calm place.", uz:"Ma’lumotlarni saqlang, xonalarni ko‘ring va bronlarni bir joydan boshqaring.", ru:"Сохраните данные, выбирайте номера и управляйте бронями из одного места."},
+    {en:"New guest", uz:"Yangi mehmon", ru:"Новый гость"},
+    {en:"NEW GUEST", uz:"YANGI MEHMON", ru:"НОВЫЙ ГОСТЬ"},
+    {en:"Create account", uz:"Hisob yaratish", ru:"Создать аккаунт"},
+    {en:"CREATE ACCOUNT", uz:"HISOB YARATISH", ru:"СОЗДАТЬ АККАУНТ"},
+    {en:"Fill in the information below to create your account.", uz:"Hisob yaratish uchun quyidagi ma’lumotlarni to‘ldiring.", ru:"Заполните данные ниже, чтобы создать аккаунт."},
+    {en:"First name", uz:"Ism", ru:"Имя"},
+    {en:"FIRST NAME", uz:"ISM", ru:"ИМЯ"},
+    {en:"Last name", uz:"Familiya", ru:"Фамилия"},
+    {en:"LAST NAME", uz:"FAMILIYA", ru:"ФАМИЛИЯ"},
+    {en:"Email", uz:"Email", ru:"Email"},
+    {en:"EMAIL", uz:"EMAIL", ru:"EMAIL"},
+    {en:"Confirm password", uz:"Parolni tasdiqlang", ru:"Подтвердите пароль"},
+    {en:"CONFIRM PASSWORD", uz:"PAROLNI TASDIQLANG", ru:"ПОДТВЕРДИТЕ ПАРОЛЬ"},
+    {en:"Your name", uz:"Ismingiz", ru:"Ваше имя"},
+    {en:"Choose a username", uz:"Login tanlang", ru:"Придумайте логин"},
+    {en:"Create a password", uz:"Parol yarating", ru:"Придумайте пароль"},
+    {en:"Already have an account?", uz:"Hisobingiz bormi?", ru:"Уже есть аккаунт?"},
+    {en:"Personal account", uz:"Shaxsiy kabinet", ru:"Личный кабинет"},
+    {en:"PERSONAL ACCOUNT", uz:"SHAXSIY KABINET", ru:"ЛИЧНЫЙ КАБИНЕТ"},
+    {en:"My Bookings", uz:"Bronlarim", ru:"Мои брони"},
+    {en:"Bronlarim", uz:"Bronlarim", ru:"Мои брони"},
+    {en:"Payments", uz:"To‘lovlar", ru:"Платежи"},
+    {en:"To‘lovlar", uz:"To‘lovlar", ru:"Платежи"},
+    {en:"To'lovlar", uz:"To‘lovlar", ru:"Платежи"},
+    {en:"Profile", uz:"Profil", ru:"Профиль"},
+    {en:"Profil", uz:"Profil", ru:"Профиль"},
+    {en:"Chiqish", uz:"Chiqish", ru:"Выйти"},
+    {en:"View", uz:"Ko‘rish", ru:"Смотреть"},
+    {en:"Ko‘rish", uz:"Ko‘rish", ru:"Смотреть"},
+    {en:"Ko'rish", uz:"Ko‘rish", ru:"Смотреть"},
+    {en:"Pay", uz:"To‘lash", ru:"Оплатить"},
+    {en:"To‘lash", uz:"To‘lash", ru:"Оплатить"},
+    {en:"To'lash", uz:"To‘lash", ru:"Оплатить"},
+    {en:"Delete", uz:"O‘chirish", ru:"Удалить"},
+    {en:"O‘chirish", uz:"O‘chirish", ru:"Удалить"},
+    {en:"O'chirish", uz:"O‘chirish", ru:"Удалить"},
+    {en:"No bookings yet.", uz:"Hali bronlar yo‘q.", ru:"Броней пока нет."},
+    {en:"Hali bronlar yo‘q.", uz:"Hali bronlar yo‘q.", ru:"Броней пока нет."},
+    {en:"Book this room", uz:"Xonani bron qilish", ru:"Забронировать номер"},
+    {en:"Xonani bron qilish", uz:"Xonani bron qilish", ru:"Забронировать номер"},
+    {en:"Book now", uz:"Bron qilish", ru:"Забронировать"},
+    {en:"Bron qilish", uz:"Bron qilish", ru:"Забронировать"},
+    {en:"Check in", uz:"Kelish sanasi", ru:"Заезд"},
+    {en:"Check out", uz:"Ketish sanasi", ru:"Выезд"},
+    {en:"Kelish sanasi", uz:"Kelish sanasi", ru:"Заезд"},
+    {en:"Ketish sanasi", uz:"Ketish sanasi", ru:"Выезд"},
+    {en:"Choose date", uz:"Sanani tanlang", ru:"Выберите дату"},
+    {en:"Sanani tanlang", uz:"Sanani tanlang", ru:"Выберите дату"},
+    {en:"Room details", uz:"Xona haqida", ru:"О номере"},
+    {en:"Xona haqida", uz:"Xona haqida", ru:"О номере"},
+    {en:"/ night", uz:"/ kecha", ru:"/ ночь"},
+    {en:"/ kecha", uz:"/ kecha", ru:"/ ночь"},
+    {en:"Capacity", uz:"Sig‘im", ru:"Вместимость"},
+    {en:"Sig‘im", uz:"Sig‘im", ru:"Вместимость"},
+    {en:"Area", uz:"Maydon", ru:"Площадь"},
+    {en:"Maydon", uz:"Maydon", ru:"Площадь"},
+    {en:"Bed", uz:"Karavot", ru:"Кровать"},
+    {en:"Karavot", uz:"Karavot", ru:"Кровать"},
+    {en:"Breakfast", uz:"Nonushta", ru:"Завтрак"},
+    {en:"Nonushta", uz:"Nonushta", ru:"Завтрак"},
+    {en:"Included", uz:"Kiritilgan", ru:"Включён"},
+    {en:"Kiritilgan", uz:"Kiritilgan", ru:"Включён"},
+    {en:"2 kishi", uz:"2 kishi", ru:"2 гостя"},
+    {en:"32 m²", uz:"32 m²", ru:"32 м²"},
+    {en:"← Back to Dashboard", uz:"← Dashboardga qaytish", ru:"← Назад в кабинет"},
+    {en:"← Dashboardga qaytish", uz:"← Dashboardga qaytish", ru:"← Назад в кабинет"}
+  ];
+
+  const map = {};
+  DICT.forEach(item => {
+    ['en','uz','ru'].forEach(k => {
+      if (item[k]) map[item[k].trim().toLowerCase()] = item;
+    });
+  });
+
+  window.__translatePage = function(lang) {
+    if (!lang) return;
+    document.documentElement.lang = lang;
+
+    // Special auth visual headings
+    const visualH2 = document.querySelector('.auth-visual-copy h2');
+    if (visualH2) {
+      const txt = visualH2.textContent.toLowerCase();
+      if (txt.includes('next stay') || txt.includes('safaringiz')) {
+        visualH2.innerHTML = lang === 'en' ? 'Your next stay<br>is <em>waiting.</em>'
+          : lang === 'ru' ? 'Ваша следующая поездка<br><em>ждёт.</em>'
+          : 'Keyingi safaringiz<br><em>sizni kutmoqda.</em>';
+      } else if (txt.includes('create') || txt.includes('account') || txt.includes('hisob')) {
+        visualH2.innerHTML = lang === 'en' ? 'Create your<br><em>account.</em>'
+          : lang === 'ru' ? 'Создайте свой<br><em>аккаунт.</em>'
+          : 'Hisobingizni<br><em>yarating.</em>';
+      }
+    }
+
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+      acceptNode(node) {
+        const p = node.parentNode;
+        if (!p) return NodeFilter.FILTER_REJECT;
+        const tag = p.tagName;
+        if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'NOSCRIPT') return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+
+    nodes.forEach(node => {
+      const raw = node.nodeValue;
+      const trimmed = raw.trim();
+      if (!trimmed) return;
+
+      const low = trimmed.toLowerCase();
+      if (map[low] && map[low][lang] !== undefined) {
+        const leading = raw.match(/^\s*/)[0];
+        const trailing = raw.match(/\s*$/)[0];
+        node.nodeValue = leading + map[low][lang] + trailing;
+        return;
+      }
+
+      const welcomeMatch = trimmed.match(/^(?:Xush kelibsiz|Welcome|Добро пожаловать)[,\s]+(.+?)[!]?$/i);
+      if (welcomeMatch) {
+        const uname = welcomeMatch[1].replace(/!$/,'').trim();
+        const rep = lang === 'en' ? 'Welcome, ' + uname + '!'
+          : lang === 'ru' ? 'Добро пожаловать, ' + uname + '!'
+          : 'Xush kelibsiz, ' + uname + '!';
+        node.nodeValue = raw.replace(trimmed, rep);
+      }
+    });
+
+    document.querySelectorAll('input[placeholder], textarea[placeholder]').forEach(el => {
+      const ph = el.getAttribute('placeholder');
+      if (!ph) return;
+      const entry = map[ph.trim().toLowerCase()];
+      if (entry && entry[lang]) el.setAttribute('placeholder', entry[lang]);
+    });
+
+    document.querySelectorAll('input[type="submit"], input[type="button"]').forEach(el => {
+      const val = el.value;
+      if (!val) return;
+      const entry = map[val.trim().toLowerCase()];
+      if (entry && entry[lang]) el.value = entry[lang];
+    });
+
+    document.querySelectorAll('.lang-btn').forEach(b => {
+      b.classList.toggle('active', b.dataset.lang === lang);
+    });
+
+    try { localStorage.setItem('hotel_lang', lang); } catch(e) {}
+  };
+
+  let lang = 'uz';
+  try { lang = localStorage.getItem('hotel_lang') || 'uz'; } catch(e) {}
+
+  document.addEventListener('DOMContentLoaded', function() {
+    window.__translatePage(lang);
+  });
+
+  // Also run immediately if DOM already loaded
+  if (document.readyState !== 'loading') {
+    window.__translatePage(lang);
+  }
+
+  document.addEventListener('click', function(e) {
+    const btn = e.target.closest('.lang-btn, .language-option, [data-lang]');
+    if (!btn) return;
+    const targetLang = btn.dataset.lang || btn.dataset.languageOption;
+    if (targetLang) {
+      window.__translatePage(targetLang);
+    }
+  });
+})();
+</script>
+</body>
+</html>

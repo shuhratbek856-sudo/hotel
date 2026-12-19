@@ -1,0 +1,397 @@
+﻿{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ room.name }} | HOTEL{% endblock %}
+
+{% block extra_css %}
+:root { color-scheme: light; }
+.detail-wrap { padding: 40px 0 100px; }
+.back-link { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); font-size: 13px; margin-bottom: 26px; }
+.back-link:hover { color: var(--olive); }
+.detail-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 48px; align-items: center; }
+.detail-image { border-radius: 24px; overflow: hidden; aspect-ratio: 1.25 / 1; background: var(--paper-dark); box-shadow: var(--shadow-soft); }
+.detail-image img { width: 100%; height: 100%; object-fit: cover; }
+.detail-info .eyebrow { margin-bottom: 12px; }
+.detail-info h1 { font-family: var(--serif); font-size: clamp(38px, 4.6vw, 56px); font-weight: 400; letter-spacing: -.03em; line-height: 1.08; margin: 0 0 12px; }
+.detail-price { font-family: var(--serif); font-size: 28px; color: var(--olive); margin-bottom: 18px; }
+.detail-price small { font-family: var(--sans); font-size: 13px; color: var(--muted); }
+.detail-desc { color: var(--muted); font-size: 14px; line-height: 1.85; margin-bottom: 24px; }
+.feature-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.feature-item { padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--white); }
+.feature-item span { display: block; color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 4px; }
+.feature-item strong { font-family: var(--serif); font-size: 17px; font-weight: 400; }
+.booking-bar { position: relative; margin-top: 44px; padding: 26px; background: var(--white); border: 1px solid var(--line); border-radius: 22px; box-shadow: var(--shadow-soft); display: grid; grid-template-columns: 1fr 1fr auto; gap: 18px; align-items: end; }
+.booking-bar h3 { grid-column: 1 / -1; font-family: var(--serif); font-size: 24px; font-weight: 400; margin: 0; }
+.date-field { position: relative; }
+.date-field label { display: block; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-bottom: 7px; }
+.date-trigger { display: flex; width: 100%; min-height: 48px; align-items: center; justify-content: space-between; gap: 10px; padding: 0 14px; border: 1px solid var(--line); border-radius: 12px; background: #fbfaf7; color: var(--ink); cursor: pointer; text-align: left; font-size: 14px; transition: border-color .2s, background .2s; }
+.date-trigger:hover, .date-trigger[aria-expanded="true"] { border-color: var(--olive); background: var(--white); }
+.date-trigger-main { display: flex; align-items: center; gap: 10px; }
+.date-trigger svg { width: 18px; height: 18px; color: var(--olive); flex-shrink: 0; }
+.date-trigger .date-value { font-family: var(--serif); font-size: 17px; color: var(--muted); }
+.date-trigger.has-date .date-value { color: var(--ink); }
+.date-popover { position: absolute; z-index: 60; top: calc(100% + 10px); left: 0; width: min(520px, calc(100vw - 40px)); padding: 22px; border: 1px solid rgba(64,74,60,.09); border-radius: 20px; background: var(--white); box-shadow: 0 25px 70px rgba(29,38,29,.18); opacity: 0; visibility: hidden; transform: translateY(8px) scale(.98); transform-origin: top left; transition: opacity .2s ease, visibility .2s ease, transform .22s ease; }
+.date-popover.open { opacity: 1; visibility: visible; transform: translateY(0) scale(1); }
+.date-popover-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+.date-popover-head h3 { margin: 0; font-family: var(--serif); font-size: 21px; font-weight: 400; }
+.calendar-nav { display: flex; gap: 6px; }
+.calendar-nav-button { display: grid; width: 36px; height: 36px; place-items: center; border: 1px solid var(--line); border-radius: 50%; background: transparent; cursor: pointer; color: var(--ink); }
+.calendar-nav-button:hover:not(:disabled) { background: var(--olive); color: var(--white); border-color: var(--olive); }
+.calendar-nav-button:disabled { opacity: .3; cursor: not-allowed; }
+.calendar-nav-button svg { width: 15px; height: 15px; }
+.calendar-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+.calendar-weekday { display: grid; height: 30px; place-items: center; color: #555d50; font-size: 11px; font-weight: 700; }
+.calendar-day, .calendar-empty { display: grid; min-width: 0; aspect-ratio: 1; place-items: center; }
+.calendar-day { border: 0; border-radius: 50%; background: transparent; color: var(--ink); cursor: pointer; font-size: 13px; transition: background .18s, color .18s; }
+.calendar-day:hover:not(:disabled):not(.is-selected):not(.is-in-range) { background: var(--paper-dark); }
+.calendar-day:disabled { color: #c8c8c1; cursor: not-allowed; }
+.calendar-day.is-today { box-shadow: inset 0 0 0 1px rgba(174,145,106,.7); }
+.calendar-day.is-selected { background: var(--olive); color: var(--white); }
+.calendar-day.is-in-range { border-radius: 7px; background: #e9ece4; color: var(--olive-dark); }
+.booking-submit-col .button { min-width: 160px; min-height: 48px; }
+@media (max-width: 900px) { .detail-grid { grid-template-columns: 1fr; gap: 30px; } .detail-image { aspect-ratio: 1.4 / 1; } .booking-bar { grid-template-columns: 1fr; } .booking-submit-col .button { width: 100%; } }
+@media (max-width: 480px) { .feature-grid { grid-template-columns: 1fr; } }
+{% endblock %}
+
+{% block content %}
+<div class="container detail-wrap">
+    <a href="{% url 'dashboard' %}" class="back-link" data-en="← Back to Dashboard" data-uz="← Dashboardga qaytish" data-ru="← Назад в кабинет">← Dashboardga qaytish</a>
+    <div class="detail-grid">
+        <div class="detail-image"><img src="{% static room.image %}" alt="{{ room.name }}"></div>
+        <div class="detail-info">
+            <span class="eyebrow" data-en="Room details" data-uz="Xona haqida" data-ru="О номере">Xona haqida</span>
+            <h1>{{ room.name }}</h1>
+            <div class="detail-price">${{ room.price }} <small data-en="/ night" data-uz="/ kecha" data-ru="/ ночь">/ kecha</small></div>
+            <p class="detail-desc" data-en="Spacious room with all amenities: free Wi-Fi, AC, cozy bed and modern bathroom." data-uz="Keng xona, barcha qulayliklar bilan: bepul Wi-Fi, konditsioner, shinam yotoqxona va zamonaviy hammom." data-ru="Просторный номер со всеми удобствами: бесплатный Wi-Fi, кондиционер, уютная кровать и современная ванная.">{{ room.desc }} Mehmonlar uchun barcha qulayliklar mavjud: bepul Wi-Fi, konditsioner, shinam yotoqxona va zamonaviy hammom.</p>
+            <div class="feature-grid">
+                <div class="feature-item"><span data-en="Capacity" data-uz="Sig‘im" data-ru="Вместимость">Sig‘im</span><strong>2 kishi</strong></div>
+                <div class="feature-item"><span data-en="Area" data-uz="Maydon" data-ru="Площадь">Maydon</span><strong>32 m²</strong></div>
+                <div class="feature-item"><span data-en="Bed" data-uz="Karavot" data-ru="Кровать">Karavot</span><strong>King Size</strong></div>
+                <div class="feature-item"><span data-en="Breakfast" data-uz="Nonushta" data-ru="Завтрак">Nonushta</span><strong data-en="Included" data-uz="Kiritilgan" data-ru="Включён">Kiritilgan</strong></div>
+            </div>
+        </div>
+    </div>
+
+    <form class="booking-bar" id="bookingBar" method="post" action="{% url 'book_room' room.id %}">
+        {% csrf_token %}
+        <h3 data-en="Book this room" data-uz="Xonani bron qilish" data-ru="Забронировать номер">Xonani bron qilish</h3>
+        <div class="date-field">
+            <label data-en="Check in" data-uz="Kelish sanasi" data-ru="Заезд">Kelish sanasi</label>
+            <button class="date-trigger" id="checkInTrigger" type="button" aria-expanded="false">
+                <span class="date-trigger-main">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.25" y="4.75" width="17.5" height="16" rx="3"/><path d="M7.5 2.9v4M16.5 2.9v4M3.5 9.2h17"/></svg>
+                    <span class="date-value" id="checkInLabel" data-en="Choose date" data-uz="Sanani tanlang" data-ru="Выберите дату">Sanani tanlang</span>
+                </span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <input type="hidden" name="check_in" id="checkInInput" required>
+            <div class="date-popover" id="datePopover" role="dialog" aria-label="Choose dates">
+                <div class="date-popover-head">
+                    <h3 id="monthTitle"></h3>
+                    <div class="calendar-nav">
+                        <button class="calendar-nav-button" id="prevBtn" type="button"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+                        <button class="calendar-nav-button" id="nextBtn" type="button"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+                    </div>
+                </div>
+                <div class="calendar-days" id="calendarDays"></div>
+            </div>
+        </div>
+        <div class="date-field">
+            <label data-en="Check out" data-uz="Ketish sanasi" data-ru="Выезд">Ketish sanasi</label>
+            <button class="date-trigger" id="checkOutTrigger" type="button" aria-expanded="false">
+                <span class="date-trigger-main">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.25" y="4.75" width="17.5" height="16" rx="3"/><path d="M7.5 2.9v4M16.5 2.9v4M3.5 9.2h17"/></svg>
+                    <span class="date-value" id="checkOutLabel" data-en="Choose date" data-uz="Sanani tanlang" data-ru="Выберите дату">Sanani tanlang</span>
+                </span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <input type="hidden" name="check_out" id="checkOutInput" required>
+        </div>
+        <div class="booking-submit-col">
+            <button type="submit" class="button" data-en="Book now" data-uz="Bron qilish" data-ru="Забронировать">Bron qilish</button>
+        </div>
+    </form>
+</div>
+<script>
+(() => {
+    const bar = document.getElementById('bookingBar');
+    const popover = document.getElementById('datePopover');
+    const triggers = [document.getElementById('checkInTrigger'), document.getElementById('checkOutTrigger')];
+    const inLabel = document.getElementById('checkInLabel');
+    const outLabel = document.getElementById('checkOutLabel');
+    const inInput = document.getElementById('checkInInput');
+    const outInput = document.getElementById('checkOutInput');
+    const daysEl = document.getElementById('calendarDays');
+    const monthTitle = document.getElementById('monthTitle');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const today = new Date(); today.setHours(0, 0, 0, 0);
+    let viewDate = new Date(today.getFullYear(), today.getMonth(), 1);
+    let target = 'in', checkIn = '', checkOut = '';
+    const keyOf = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+    const parse = v => { const [y,m,dd] = v.split('-').map(Number); return new Date(y, m-1, dd); };
+    const fmt = v => parse(v).toLocaleDateString('en-US', { weekday:'short', month:'short', day:'numeric' });
+    function render() {
+        const y = viewDate.getFullYear(), m = viewDate.getMonth();
+        monthTitle.textContent = viewDate.toLocaleDateString('en-US', { month:'long', year:'numeric' });
+        const first = new Date(y, m, 1), total = new Date(y, m+1, 0).getDate(), startPad = (first.getDay() + 6) % 7;
+        const week = ['Mo','Tu','We','Th','Fr','Sa','Su'];
+        let html = week.map(w => `<span class="calendar-weekday">${w}</span>`).join('');
+        for (let i = 0; i < startPad; i++) html += '<span class="calendar-empty"></span>';
+        for (let d = 1; d <= total; d++) {
+            const cur = new Date(y, m, d), k = keyOf(cur);
+            const disabled = cur < today || (target === 'out' && checkIn && k <= checkIn);
+            const cls = ['calendar-day', k === keyOf(today) ? 'is-today' : '', (k === checkIn || k === checkOut) ? 'is-selected' : '', (checkIn && checkOut && k > checkIn && k < checkOut) ? 'is-in-range' : ''].filter(Boolean).join(' ');
+            html += `<button type="button" class="${cls}" data-date="${k}" ${disabled ? 'disabled' : ''}>${d}</button>`;
+        }
+        daysEl.innerHTML = html;
+        prevBtn.disabled = y === today.getFullYear() && m === today.getMonth();
+    }
+    function open(which) { target = which; popover.classList.add('open'); triggers.forEach(t => t.setAttribute('aria-expanded', String(t === (which === 'in' ? triggers[0] : triggers[1])))); render(); }
+    function close() { popover.classList.remove('open'); triggers.forEach(t => t.setAttribute('aria-expanded', 'false')); }
+    triggers[0].addEventListener('click', e => { e.stopPropagation(); open('in'); });
+    triggers[1].addEventListener('click', e => { e.stopPropagation(); if (!checkIn) { alert('Avval Check-in tanlang'); return; } open('out'); });
+    prevBtn.addEventListener('click', () => { viewDate = new Date(viewDate.getFullYear(), viewDate.getMonth() - 1, 1); render(); });
+    nextBtn.addEventListener('click', () => { viewDate = new Date(viewDate.getFullYear(), viewDate.getMonth() + 1, 1); render(); });
+    daysEl.addEventListener('click', e => {
+        const btn = e.target.closest('[data-date]');
+        if (!btn || btn.disabled) return;
+        const k = btn.dataset.date;
+        if (target === 'in') {
+            checkIn = k; if (checkOut && checkOut <= k) checkOut = '';
+            inInput.value = checkIn; inLabel.textContent = fmt(checkIn);
+            triggers[0].classList.add('has-date');
+            outInput.value = ''; outLabel.textContent = 'Sanani tanlang';
+            triggers[1].classList.remove('has-date');
+            open('out');
+        } else {
+            if (k <= checkIn) return;
+            checkOut = k; outInput.value = checkOut; outLabel.textContent = fmt(checkOut);
+            triggers[1].classList.add('has-date'); render(); close();
+        }
+    });
+    document.addEventListener('click', e => { if (!bar.contains(e.target)) close(); });
+    bar.addEventListener('submit', e => { if (!checkIn || !checkOut) { e.preventDefault(); alert('Iltimos, avval Check-in va Check-out sanalarini tanlang'); } });
+    render();
+})();
+</script>
+{% endblock %}
+
+<script>
+(function(){
+  if (window.__hotelLangLoaded) return;
+  window.__hotelLangLoaded = true;
+
+  const DICT = [
+    {en:"Home", uz:"Bosh sahifa", ru:"Главная"},
+    {en:"Rooms", uz:"Xonalar", ru:"Номера"},
+    {en:"Rooms & Suites", uz:"Xonalar va Suitlar", ru:"Номера и Люксы"},
+    {en:"Experiences", uz:"Imkoniyatlar", ru:"Впечатления"},
+    {en:"Gallery", uz:"Galereya", ru:"Галерея"},
+    {en:"About", uz:"Biz haqimizda", ru:"О нас"},
+    {en:"About Us", uz:"Biz haqimizda", ru:"О нас"},
+    {en:"Contact", uz:"Aloqa", ru:"Контакты"},
+    {en:"Offers", uz:"Takliflar", ru:"Предложения"},
+    {en:"Special Offers", uz:"Maxsus takliflar", ru:"Специальные предложения"},
+    {en:"Sign in", uz:"Kirish", ru:"Войти"},
+    {en:"Sign up", uz:"Ro'yxatdan o'tish", ru:"Регистрация"},
+    {en:"Dashboard", uz:"Kabinet", ru:"Кабинет"},
+    {en:"Sign out", uz:"Chiqish", ru:"Выйти"},
+    {en:"Explore", uz:"Sayt bo‘ylab", ru:"Навигация"},
+    {en:"Discover", uz:"Kashf eting", ru:"Откройте"},
+    {en:"Account", uz:"Hisob", ru:"Аккаунт"},
+    {en:"Get in touch", uz:"Bog‘lanish", ru:"Связаться"},
+    {en:"All rights reserved.", uz:"Barcha huquqlar himoyalangan.", ru:"Все права защищены."},
+    {en:"Designed for exceptional stays.", uz:"Ajoyib dam olish uchun yaratilgan.", ru:"Создано для исключительного отдыха."},
+    {en:"Account access", uz:"Hisobga kirish", ru:"Доступ к аккаунту"},
+    {en:"ACCOUNT ACCESS", uz:"HISOBGA KIRISH", ru:"ДОСТУП К АККАУНТУ"},
+    {en:"Enter your username and password to open your dashboard.", uz:"Kabinetga kirish uchun login va parolni kiriting.", ru:"Введите логин и пароль, чтобы открыть кабинет."},
+    {en:"Username", uz:"Login", ru:"Логин"},
+    {en:"USERNAME", uz:"LOGIN", ru:"ЛОГИН"},
+    {en:"Password", uz:"Parol", ru:"Пароль"},
+    {en:"PASSWORD", uz:"PAROL", ru:"ПАРОЛЬ"},
+    {en:"Enter your username", uz:"Loginni kiriting", ru:"Введите логин"},
+    {en:"Enter your password", uz:"Parolni kiriting", ru:"Введите пароль"},
+    {en:"SIGN IN", uz:"KIRISH", ru:"ВОЙТИ"},
+    {en:"Don’t have an account?", uz:"Hisobingiz yo‘qmi?", ru:"Нет аккаунта?"},
+    {en:"Don't have an account?", uz:"Hisobingiz yo‘qmi?", ru:"Нет аккаунта?"},
+    {en:"← Back to home", uz:"← Bosh sahifaga", ru:"← На главную"},
+    {en:"WELCOME BACK", uz:"XUSH KELIBSIZ", ru:"С ВОЗВРАЩЕНИЕМ"},
+    {en:"Welcome back", uz:"Xush kelibsiz", ru:"С возвращением"},
+    {en:"Sign in to manage your reservations and continue planning a more considered stay.", uz:"Bronlaringizni boshqarish va sayohatni rejalashtirish uchun kiring.", ru:"Войдите, чтобы управлять бронями и планировать поездку."},
+    {en:"Join us", uz:"Bizga qo‘shiling", ru:"Присоединяйтесь"},
+    {en:"JOIN US", uz:"BIZGA QO‘SHILING", ru:"ПРИСОЕДИНЯЙТЕСЬ"},
+    {en:"Save your details, explore rooms and manage your stays from one calm place.", uz:"Ma’lumotlarni saqlang, xonalarni ko‘ring va bronlarni bir joydan boshqaring.", ru:"Сохраните данные, выбирайте номера и управляйте бронями из одного места."},
+    {en:"New guest", uz:"Yangi mehmon", ru:"Новый гость"},
+    {en:"NEW GUEST", uz:"YANGI MEHMON", ru:"НОВЫЙ ГОСТЬ"},
+    {en:"Create account", uz:"Hisob yaratish", ru:"Создать аккаунт"},
+    {en:"CREATE ACCOUNT", uz:"HISOB YARATISH", ru:"СОЗДАТЬ АККАУНТ"},
+    {en:"Fill in the information below to create your account.", uz:"Hisob yaratish uchun quyidagi ma’lumotlarni to‘ldiring.", ru:"Заполните данные ниже, чтобы создать аккаунт."},
+    {en:"First name", uz:"Ism", ru:"Имя"},
+    {en:"FIRST NAME", uz:"ISM", ru:"ИМЯ"},
+    {en:"Last name", uz:"Familiya", ru:"Фамилия"},
+    {en:"LAST NAME", uz:"FAMILIYA", ru:"ФАМИЛИЯ"},
+    {en:"Email", uz:"Email", ru:"Email"},
+    {en:"EMAIL", uz:"EMAIL", ru:"EMAIL"},
+    {en:"Confirm password", uz:"Parolni tasdiqlang", ru:"Подтвердите пароль"},
+    {en:"CONFIRM PASSWORD", uz:"PAROLNI TASDIQLANG", ru:"ПОДТВЕРДИТЕ ПАРОЛЬ"},
+    {en:"Your name", uz:"Ismingiz", ru:"Ваше имя"},
+    {en:"Choose a username", uz:"Login tanlang", ru:"Придумайте логин"},
+    {en:"Create a password", uz:"Parol yarating", ru:"Придумайте пароль"},
+    {en:"Already have an account?", uz:"Hisobingiz bormi?", ru:"Уже есть аккаунт?"},
+    {en:"Personal account", uz:"Shaxsiy kabinet", ru:"Личный кабинет"},
+    {en:"PERSONAL ACCOUNT", uz:"SHAXSIY KABINET", ru:"ЛИЧНЫЙ КАБИНЕТ"},
+    {en:"My Bookings", uz:"Bronlarim", ru:"Мои брони"},
+    {en:"Bronlarim", uz:"Bronlarim", ru:"Мои брони"},
+    {en:"Payments", uz:"To‘lovlar", ru:"Платежи"},
+    {en:"To‘lovlar", uz:"To‘lovlar", ru:"Платежи"},
+    {en:"To'lovlar", uz:"To‘lovlar", ru:"Платежи"},
+    {en:"Profile", uz:"Profil", ru:"Профиль"},
+    {en:"Profil", uz:"Profil", ru:"Профиль"},
+    {en:"Chiqish", uz:"Chiqish", ru:"Выйти"},
+    {en:"View", uz:"Ko‘rish", ru:"Смотреть"},
+    {en:"Ko‘rish", uz:"Ko‘rish", ru:"Смотреть"},
+    {en:"Ko'rish", uz:"Ko‘rish", ru:"Смотреть"},
+    {en:"Pay", uz:"To‘lash", ru:"Оплатить"},
+    {en:"To‘lash", uz:"To‘lash", ru:"Оплатить"},
+    {en:"To'lash", uz:"To‘lash", ru:"Оплатить"},
+    {en:"Delete", uz:"O‘chirish", ru:"Удалить"},
+    {en:"O‘chirish", uz:"O‘chirish", ru:"Удалить"},
+    {en:"O'chirish", uz:"O‘chirish", ru:"Удалить"},
+    {en:"No bookings yet.", uz:"Hali bronlar yo‘q.", ru:"Броней пока нет."},
+    {en:"Hali bronlar yo‘q.", uz:"Hali bronlar yo‘q.", ru:"Броней пока нет."},
+    {en:"Book this room", uz:"Xonani bron qilish", ru:"Забронировать номер"},
+    {en:"Xonani bron qilish", uz:"Xonani bron qilish", ru:"Забронировать номер"},
+    {en:"Book now", uz:"Bron qilish", ru:"Забронировать"},
+    {en:"Bron qilish", uz:"Bron qilish", ru:"Забронировать"},
+    {en:"Check in", uz:"Kelish sanasi", ru:"Заезд"},
+    {en:"Check out", uz:"Ketish sanasi", ru:"Выезд"},
+    {en:"Kelish sanasi", uz:"Kelish sanasi", ru:"Заезд"},
+    {en:"Ketish sanasi", uz:"Ketish sanasi", ru:"Выезд"},
+    {en:"Choose date", uz:"Sanani tanlang", ru:"Выберите дату"},
+    {en:"Sanani tanlang", uz:"Sanani tanlang", ru:"Выберите дату"},
+    {en:"Room details", uz:"Xona haqida", ru:"О номере"},
+    {en:"Xona haqida", uz:"Xona haqida", ru:"О номере"},
+    {en:"/ night", uz:"/ kecha", ru:"/ ночь"},
+    {en:"/ kecha", uz:"/ kecha", ru:"/ ночь"},
+    {en:"Capacity", uz:"Sig‘im", ru:"Вместимость"},
+    {en:"Sig‘im", uz:"Sig‘im", ru:"Вместимость"},
+    {en:"Area", uz:"Maydon", ru:"Площадь"},
+    {en:"Maydon", uz:"Maydon", ru:"Площадь"},
+    {en:"Bed", uz:"Karavot", ru:"Кровать"},
+    {en:"Karavot", uz:"Karavot", ru:"Кровать"},
+    {en:"Breakfast", uz:"Nonushta", ru:"Завтрак"},
+    {en:"Nonushta", uz:"Nonushta", ru:"Завтрак"},
+    {en:"Included", uz:"Kiritilgan", ru:"Включён"},
+    {en:"Kiritilgan", uz:"Kiritilgan", ru:"Включён"},
+    {en:"2 kishi", uz:"2 kishi", ru:"2 гостя"},
+    {en:"32 m²", uz:"32 m²", ru:"32 м²"},
+    {en:"← Back to Dashboard", uz:"← Dashboardga qaytish", ru:"← Назад в кабинет"},
+    {en:"← Dashboardga qaytish", uz:"← Dashboardga qaytish", ru:"← Назад в кабинет"}
+  ];
+
+  const map = {};
+  DICT.forEach(item => {
+    ['en','uz','ru'].forEach(k => {
+      if (item[k]) map[item[k].trim().toLowerCase()] = item;
+    });
+  });
+
+  window.__translatePage = function(lang) {
+    if (!lang) return;
+    document.documentElement.lang = lang;
+
+    // Special auth visual headings
+    const visualH2 = document.querySelector('.auth-visual-copy h2');
+    if (visualH2) {
+      const txt = visualH2.textContent.toLowerCase();
+      if (txt.includes('next stay') || txt.includes('safaringiz')) {
+        visualH2.innerHTML = lang === 'en' ? 'Your next stay<br>is <em>waiting.</em>'
+          : lang === 'ru' ? 'Ваша следующая поездка<br><em>ждёт.</em>'
+          : 'Keyingi safaringiz<br><em>sizni kutmoqda.</em>';
+      } else if (txt.includes('create') || txt.includes('account') || txt.includes('hisob')) {
+        visualH2.innerHTML = lang === 'en' ? 'Create your<br><em>account.</em>'
+          : lang === 'ru' ? 'Создайте свой<br><em>аккаунт.</em>'
+          : 'Hisobingizni<br><em>yarating.</em>';
+      }
+    }
+
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+      acceptNode(node) {
+        const p = node.parentNode;
+        if (!p) return NodeFilter.FILTER_REJECT;
+        const tag = p.tagName;
+        if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'NOSCRIPT') return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+
+    nodes.forEach(node => {
+      const raw = node.nodeValue;
+      const trimmed = raw.trim();
+      if (!trimmed) return;
+
+      const low = trimmed.toLowerCase();
+      if (map[low] && map[low][lang] !== undefined) {
+        const leading = raw.match(/^\s*/)[0];
+        const trailing = raw.match(/\s*$/)[0];
+        node.nodeValue = leading + map[low][lang] + trailing;
+        return;
+      }
+
+      const welcomeMatch = trimmed.match(/^(?:Xush kelibsiz|Welcome|Добро пожаловать)[,\s]+(.+?)[!]?$/i);
+      if (welcomeMatch) {
+        const uname = welcomeMatch[1].replace(/!$/,'').trim();
+        const rep = lang === 'en' ? 'Welcome, ' + uname + '!'
+          : lang === 'ru' ? 'Добро пожаловать, ' + uname + '!'
+          : 'Xush kelibsiz, ' + uname + '!';
+        node.nodeValue = raw.replace(trimmed, rep);
+      }
+    });
+
+    document.querySelectorAll('input[placeholder], textarea[placeholder]').forEach(el => {
+      const ph = el.getAttribute('placeholder');
+      if (!ph) return;
+      const entry = map[ph.trim().toLowerCase()];
+      if (entry && entry[lang]) el.setAttribute('placeholder', entry[lang]);
+    });
+
+    document.querySelectorAll('input[type="submit"], input[type="button"]').forEach(el => {
+      const val = el.value;
+      if (!val) return;
+      const entry = map[val.trim().toLowerCase()];
+      if (entry && entry[lang]) el.value = entry[lang];
+    });
+
+    document.querySelectorAll('.lang-btn').forEach(b => {
+      b.classList.toggle('active', b.dataset.lang === lang);
+    });
+
+    try { localStorage.setItem('hotel_lang', lang); } catch(e) {}
+  };
+
+  let lang = 'uz';
+  try { lang = localStorage.getItem('hotel_lang') || 'uz'; } catch(e) {}
+
+  document.addEventListener('DOMContentLoaded', function() {
+    window.__translatePage(lang);
+  });
+
+  // Also run immediately if DOM already loaded
+  if (document.readyState !== 'loading') {
+    window.__translatePage(lang);
+  }
+
+  document.addEventListener('click', function(e) {
+    const btn = e.target.closest('.lang-btn, .language-option, [data-lang]');
+    if (!btn) return;
+    const targetLang = btn.dataset.lang || btn.dataset.languageOption;
+    if (targetLang) {
+      window.__translatePage(targetLang);
+    }
+  });
+})();
+</script>

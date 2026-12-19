@@ -1,0 +1,44 @@
+{% extends "admin_base.html" %}
+{% block title %}Foydalanuvchilar | HOTEL Admin{% endblock %}
+
+{% block extra_css %}
+.user-stats { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; margin:22px 0; }
+.user-stat { background:#fff; border:1px solid var(--line); border-radius:14px; padding:18px; }
+.user-stat span { display:block; color:var(--muted); font-size:11px; text-transform:uppercase; letter-spacing:.07em; }
+.user-stat strong { display:block; margin-top:8px; font-family:var(--serif); font-size:30px; font-weight:400; }
+@media(max-width:900px) { .user-stats { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:480px) { .user-stats { grid-template-columns:1fr 1fr; gap:8px; } .user-stat { padding:13px; } }
+{% endblock %}
+
+{% block content %}
+<h1>Foydalanuvchilar</h1>
+<p class="sub">Ro'yxatdan o'tgan foydalanuvchilar va ularning bronlari statistikasi.</p>
+
+<div class="user-stats">
+    <div class="user-stat"><span>Jami foydalanuvchilar</span><strong>{{ stats.jami_userlar }}</strong></div>
+    <div class="user-stat"><span>Oddiy foydalanuvchilar</span><strong>{{ stats.oddiy_userlar }}</strong></div>
+    <div class="user-stat"><span>Adminlar</span><strong>{{ stats.adminlar }}</strong></div>
+    <div class="user-stat"><span>Jami bronlar</span><strong>{{ stats.jami_bronlar }}</strong></div>
+</div>
+
+<div class="card" style="overflow-x:auto;">
+    <h2>Foydalanuvchilar ro'yxati</h2>
+    <table>
+        <tr>
+            <th>ID</th><th>Username</th><th>Ism</th><th>Email</th><th>Bronlar soni</th><th>Rol</th>
+        </tr>
+        {% for u in foydalanuvchilar %}
+        <tr>
+            <td>#{{ u.id }}</td>
+            <td>{{ u.username }}</td>
+            <td>{{ u.ism|default:"вЂ”" }}</td>
+            <td>{{ u.email|default:"вЂ”" }}</td>
+            <td>{{ u.bronlar_soni }}</td>
+            <td>{{ u.rol }}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="6">Hozircha foydalanuvchilar yo'q.</td></tr>
+        {% endfor %}
+    </table>
+</div>
+{% endblock %}

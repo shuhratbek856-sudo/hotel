@@ -1,0 +1,38 @@
+﻿{% extends "admin_base.html" %}
+{% block title %}Foydalanuvchilar | HOTEL Admin{% endblock %}
+{% block content %}
+<h1>Foydalanuvchilar</h1>
+<p class="sub">Jami foydalanuvchilar: <strong>{{ userlar_soni }} ta</strong></p>
+
+<div class="card">
+    <h2>Foydalanuvchilar va ularning bronlari</h2>
+    <table>
+        <tr>
+            <th>ID</th><th>Username</th><th>Ism</th><th>Email</th>
+            <th>Xona</th><th>Kishilik</th><th>Sana</th><th>To'lov</th>
+        </tr>
+        {% for m in malumot %}
+        <tr>
+            <td>{{ m.user_id }}</td>
+            <td>{{ m.username }}</td>
+            <td>{{ m.ism|default:"—" }}</td>
+            <td>{{ m.email|default:"—" }}</td>
+            <td>{{ m.xona }}</td>
+            <td>{{ m.kishilik }}</td>
+            <td>{{ m.sana }}</td>
+            <td>
+                {% if m.tolov == "To'langan" %}
+                    <span class="badge badge-paid">To'langan</span>
+                {% elif m.tolov == "To'lanmagan" %}
+                    <span class="badge badge-unpaid">To'lanmagan</span>
+                {% else %}
+                    —
+                {% endif %}
+            </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="8">Foydalanuvchilar yo'q</td></tr>
+        {% endfor %}
+    </table>
+</div>
+{% endblock %}

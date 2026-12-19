@@ -1,0 +1,55 @@
+{% extends "admin_base.html" %}
+
+{% block title %}Foydalanuvchilar | HOTEL Admin{% endblock %}
+
+{% block content %}
+
+<h1>Foydalanuvchilar</h1>
+
+<p class="sub">
+    Ro'yxatdan o'tgan jami foydalanuvchilar:
+    <strong>{{ userlar_soni }} ta</strong>
+</p>
+
+<div class="card">
+
+    <h2>Foydalanuvchilar ro'yxati</h2>
+
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Username</th>
+            <th>Ism</th>
+            <th>Email</th>
+            <th>Bronlar soni</th>
+            <th>Rol</th>
+        </tr>
+
+        {% for u in foydalanuvchilar %}
+        <tr>
+            <td>#{{ u.id }}</td>
+            <td>{{ u.username }}</td>
+            <td>{{ u.ism|default:"?" }}</td>
+            <td>{{ u.email|default:"?" }}</td>
+            <td>{{ u.bronlar_soni }} ta</td>
+            <td>
+                {% if u.is_superuser %}
+                    Superadmin
+                {% elif u.is_staff %}
+                    Admin
+                {% else %}
+                    Foydalanuvchi
+                {% endif %}
+            </td>
+        </tr>
+
+        {% empty %}
+        <tr>
+            <td colspan="6">Hozircha foydalanuvchilar yo'q.</td>
+        </tr>
+        {% endfor %}
+
+    </table>
+</div>
+
+{% endblock %}

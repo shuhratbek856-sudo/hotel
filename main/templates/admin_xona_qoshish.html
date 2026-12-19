@@ -1,0 +1,32 @@
+﻿{% extends "admin_base.html" %}
+{% block title %}Xona qo'shish | Admin{% endblock %}
+{% block content %}
+<h1>Yangi xona qo'shish</h1>
+<p class="sub">Xona nomi, tavsifi, narxi va rasmni yuklang.</p>
+
+<div class="card" style="max-width:540px;">
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <div class="form-field">
+            <label for="name">Xona nomi</label>
+            <input type="text" id="name" name="name" placeholder="Masalan: Deluxe Room" required>
+        </div>
+        <div class="form-field">
+            <label for="desc">Tavsif</label>
+            <input type="text" id="desc" name="desc" placeholder="Xona haqida qisqacha..." required>
+        </div>
+        <div class="form-field">
+            <label for="price">Narxi ($)</label>
+            <input type="number" id="price" name="price" placeholder="150" required>
+        </div>
+        <div class="form-field">
+            <label for="image">Rasm</label>
+            <input type="file" id="image" name="image" accept="image/*" required>
+        </div>
+        <div class="actions">
+            <button type="submit" class="btn">Xonani saqlash</button>
+            <a href="{% url 'admin_xonalar' %}" class="btn btn-outline">Bekor qilish</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

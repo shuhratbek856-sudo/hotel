@@ -1,0 +1,28 @@
+﻿{% extends "admin_base.html" %}
+{% block title %}Xonalar ro'yxati | Admin{% endblock %}
+{% block content %}
+<h1>Xonalar ro'yxati</h1>
+<p class="sub">Tizimga qo'shilgan xonalar.</p>
+
+<div class="actions" style="margin-bottom:20px;">
+    <a href="{% url 'admin_xona_qoshish' %}" class="btn">+ Xona qo'shish</a>
+</div>
+
+{% if xonalar %}
+<div class="room-grid">
+    {% for r in xonalar %}
+    <div class="room-card">
+        {% if r.image %}<img src="{{ r.image.url }}" alt="{{ r.name }}">{% endif %}
+        <div class="room-card-body">
+            <h3 style="font-family:var(--serif);font-size:20px;font-weight:400;margin-bottom:6px;">{{ r.name }}</h3>
+            <p style="color:var(--olive);font-family:var(--serif);font-size:18px;">${{ r.price }} <small style="color:var(--muted);font-size:12px;font-family:var(--sans);">/ kecha</small></p>
+            <p style="color:var(--muted);font-size:13px;margin:8px 0 12px;">{{ r.desc }}</p>
+            <a href="{% url 'admin_xona_ochirish' r.id %}" class="btn btn-danger btn-sm" onclick="return confirm('Xonani o\'chirishni tasdiqlaysizmi?')">O'chirish</a>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="card"><p>Hozircha xonalar yo'q.</p></div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,34 @@
+{% extends "admin_base.html" %}
+{% block title %}Foydalanuvchini tahrirlash | HOTEL Admin{% endblock %}
+{% block content %}
+<h1>Foydalanuvchini tahrirlash</h1>
+<p class="sub">Hisob ma'lumotlarini yangilang. Rol va parol bu sahifada o'zgartirilmaydi.</p>
+
+{% if messages %}
+    {% for message in messages %}
+        <div class="card" style="padding:12px 16px;">{{ message }}</div>
+    {% endfor %}
+{% endif %}
+
+<div class="card" style="max-width:620px;">
+    <form method="post">
+        {% csrf_token %}
+        <div class="form-field">
+            <label for="username">Username</label>
+            <input id="username" name="username" type="text" value="{{ target.username }}" required maxlength="150">
+        </div>
+        <div class="form-field">
+            <label for="first_name">Ism</label>
+            <input id="first_name" name="first_name" type="text" value="{{ target.first_name }}" maxlength="150">
+        </div>
+        <div class="form-field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" value="{{ target.email }}">
+        </div>
+        <div class="actions">
+            <button class="btn" type="submit">Saqlash</button>
+            <a href="{% url 'admin_userlar' %}" class="btn btn-outline">Bekor qilish</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

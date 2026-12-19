@@ -1,0 +1,42 @@
+﻿{% extends "admin_base.html" %}
+{% block title %}Admin Panel — Bronlar{% endblock %}
+{% block content %}
+<h1>Bronlar boshqaruvi</h1>
+<p class="sub">Jami foydalanuvchilar: <strong>{{ userlar_soni }} ta</strong> · Bronlar: <strong>{{ bronlar|length }} ta</strong></p>
+
+<div class="actions" style="margin-bottom:20px;">
+    <a href="{% url 'admin_qoshish' %}" class="btn">+ Yangi bron</a>
+    <a href="{% url 'admin_userlar' %}" class="btn btn-outline">Foydalanuvchilar</a>
+    <a href="{% url 'admin_tolovlar' %}" class="btn btn-outline">To'lovlar</a>
+</div>
+
+<div class="card">
+    <table>
+        <tr>
+            <th>ID</th><th>User</th><th>Xona</th><th>Kishilik</th><th>Sana</th><th>To'lov</th><th>Amal</th>
+        </tr>
+        {% for b in bronlar %}
+        <tr>
+            <td>#{{ b.id }}</td>
+            <td>{{ b.user.username }}</td>
+            <td>{{ b.room }}</td>
+            <td>{{ b.kishilik }}</td>
+            <td>{{ b.date }}</td>
+            <td>
+                {% if b.paid %}
+                    <span class="badge badge-paid">To'langan</span>
+                {% else %}
+                    <span class="badge badge-unpaid">To'lanmagan</span>
+                {% endif %}
+            </td>
+            <td>
+                <a href="{% url 'admin_tahrirlash' b.id %}" class="btn btn-outline btn-sm">Tahrirlash</a>
+                <a href="{% url 'admin_ochirish' b.id %}" class="btn btn-danger btn-sm" onclick="return confirm('O\'chirishni tasdiqlaysizmi?')">O'chirish</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="7">Hozircha bronlar yo'q</td></tr>
+        {% endfor %}
+    </table>
+</div>
+{% endblock %}

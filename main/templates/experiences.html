@@ -1,0 +1,1339 @@
+﻿
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Discover the experiences and facilities available at HOTEL.">
+    <title>Experiences & Facilities | HOTEL</title>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
+
+        :root {
+            --paper: #f8f7f3;
+            --white: #fff;
+            --ink: #292b24;
+            --muted: #77796f;
+            --olive: #626c58;
+            --gold: #ae916a;
+            --line: #e9e6de;
+            --serif: 'Playfair Display', Georgia, serif;
+            --sans: 'DM Sans', Arial, sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--paper);
+            color: var(--ink);
+            font-family: var(--sans);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button {
+            font: inherit;
+        }
+
+        img {
+            display: block;
+            max-width: 100%;
+        }
+
+        .container {
+            width: min(1240px, calc(100% - 80px));
+            margin: auto;
+        }
+
+        .header {
+            height: 84px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(248,247,243,.96);
+            backdrop-filter: blur(18px);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .header-inner {
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-family: var(--serif);
+            font-size: 28px;
+            font-weight: 600;
+            letter-spacing: -.8px;
+        }
+
+        .logo span {
+            color: var(--gold);
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            gap: 31px;
+        }
+
+        .nav a {
+            font-size: 13px;
+            color: #686960;
+            transition: color .2s;
+        }
+
+        .nav a:hover,
+        .nav a.active {
+            color: var(--gold);
+        }
+
+        .pill-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            min-height: 46px;
+            padding: 0 24px;
+            border-radius: 50px;
+            background: var(--olive);
+            color: white;
+            font-size: 12px;
+            font-weight: 600;
+            transition: background .2s;
+        }
+
+        .pill-button:hover {
+            background: #4f5947;
+        }
+
+        .pill-button svg,
+        .inline-icon {
+            width: 17px;
+            height: 17px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.7;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .mobile-toggle {
+            display: none;
+            background: transparent;
+            border: 0;
+            padding: 9px;
+            cursor: pointer;
+        }
+
+        .mobile-toggle svg {
+            width: 24px;
+            height: 24px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 1.7;
+        }
+
+        .intro {
+            padding: 75px 0 65px;
+        }
+
+        .intro-grid {
+            display: grid;
+            grid-template-columns: 1fr .95fr;
+            align-items: center;
+            gap: 70px;
+        }
+
+        .eyebrow {
+            color: var(--olive);
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .intro-title {
+            font-family: var(--serif);
+            font-size: clamp(45px, 5.5vw, 70px);
+            font-weight: 400;
+            line-height: 1.13;
+            letter-spacing: -1.8px;
+            margin-top: 24px;
+        }
+
+        .intro-title em {
+            font-weight: 400;
+            color: var(--gold);
+        }
+
+        .intro-description {
+            max-width: 520px;
+            margin-top: 24px;
+            font-size: 14px;
+            color: var(--muted);
+            line-height: 2;
+        }
+
+        .intro-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 32px;
+            color: var(--olive);
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .intro-link svg {
+            width: 17px;
+            height: 17px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.7;
+        }
+
+        .intro-image {
+            height: 475px;
+            border-radius: 17px;
+            overflow: hidden;
+            position: relative;
+            background: #e9e6df;
+        }
+
+        .intro-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .image-caption {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            padding: 12px 18px;
+            border-radius: 50px;
+            background: rgba(255,255,255,.92);
+            color: var(--ink);
+            font-size: 11px;
+            backdrop-filter: blur(10px);
+        }
+
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 31px;
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .breadcrumb a:hover {
+            color: var(--gold);
+        }
+
+        .breadcrumb svg {
+            width: 13px;
+            height: 13px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.7;
+        }
+
+        .facilities {
+            padding: 75px 0 110px;
+            background: #efeee8;
+        }
+
+        .section-heading {
+            text-align: center;
+            max-width: 650px;
+            margin: 0 auto 48px;
+        }
+
+        .section-heading h2 {
+            font-family: var(--serif);
+            font-size: clamp(35px, 4.5vw, 51px);
+            font-weight: 400;
+            letter-spacing: -1px;
+            line-height: 1.2;
+            margin-top: 17px;
+        }
+
+        .section-heading p {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.9;
+            margin-top: 17px;
+        }
+
+        .facility-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 25px;
+        }
+
+        .facility-card {
+            min-width: 0;
+            background: white;
+            border: 1px solid #e6e3dc;
+            border-radius: 16px;
+            overflow: hidden;
+            transition: box-shadow .25s, border-color .25s;
+        }
+
+        .facility-card:hover {
+            border-color: #d8d3c7;
+            box-shadow: 0 14px 40px rgba(46,43,34,.07);
+        }
+
+        .facility-image {
+            height: 285px;
+            overflow: hidden;
+            background: #e6e3db;
+        }
+
+        .facility-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform .45s;
+        }
+
+        .facility-card:hover .facility-image img {
+            transform: scale(1.025);
+        }
+
+        .facility-content {
+            padding: 28px 25px 30px;
+        }
+
+        .facility-number {
+            display: block;
+            color: var(--gold);
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            margin-bottom: 13px;
+        }
+
+        .facility-content h3 {
+            font-family: var(--serif);
+            font-size: 28px;
+            font-weight: 400;
+        }
+
+        .facility-content p {
+            margin-top: 13px;
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.9;
+            min-height: 74px;
+        }
+
+        .facility-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            margin-top: 22px;
+            color: var(--olive);
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .facility-link svg {
+            width: 16px;
+            height: 16px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.7;
+        }
+
+        .moments {
+            padding: 105px 0;
+        }
+
+        .moments-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 75px;
+        }
+
+        .moments-image {
+            height: 450px;
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        .moments-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .moments-copy h2 {
+            font-family: var(--serif);
+            font-weight: 400;
+            font-size: clamp(34px, 4.5vw, 49px);
+            line-height: 1.2;
+            margin-top: 18px;
+        }
+
+        .moments-copy > p {
+            margin-top: 21px;
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 2;
+        }
+
+        .moment-points {
+            display: grid;
+            gap: 18px;
+            margin-top: 31px;
+        }
+
+        .moment-point {
+            display: flex;
+            gap: 13px;
+            align-items: center;
+            font-size: 13px;
+            color: #66685f;
+        }
+
+        .moment-point svg {
+            width: 19px;
+            height: 19px;
+            flex-shrink: 0;
+            fill: none;
+            stroke: var(--olive);
+            stroke-width: 1.6;
+        }
+
+        .cta-section {
+            padding: 0 0 100px;
+        }
+
+        .cta {
+            padding: 78px 30px;
+            position: relative;
+            overflow: hidden;
+            border-radius: 19px;
+            text-align: center;
+            color: white;
+            background:
+                linear-gradient(rgba(35,40,31,.62),rgba(35,40,31,.72)),
+                url("{% static 'images/Gemini_Generated_Image_sppw5gsppw5gsppw.jpeg' %}") center 55% / cover;
+        }
+
+        .cta .eyebrow {
+            color: #e1d1b7;
+        }
+
+        .cta h2 {
+            font-family: var(--serif);
+            font-size: clamp(36px, 5vw, 56px);
+            font-weight: 400;
+            line-height: 1.2;
+            margin-top: 20px;
+        }
+
+        .cta p {
+            max-width: 500px;
+            margin: 18px auto 28px;
+            color: rgba(255,255,255,.85);
+            font-size: 14px;
+            line-height: 1.9;
+        }
+
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            min-height: 49px;
+            padding: 0 25px;
+            border-radius: 50px;
+            background: #f5f2e9;
+            color: #343a30;
+            font-size: 12px;
+            font-weight: 600;
+            transition: background .2s;
+        }
+
+        .cta-button:hover {
+            background: white;
+        }
+
+        .cta-button svg {
+            width: 16px;
+            height: 16px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 1.7;
+        }
+
+        .footer {
+            background: #292e26;
+            color: white;
+            padding: 60px 0 25px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.6fr 1fr 1fr 1fr;
+            gap: 35px;
+            padding-bottom: 45px;
+        }
+
+        .footer-logo {
+            font-family: var(--serif);
+            font-size: 29px;
+            margin-bottom: 15px;
+        }
+
+        .footer-logo span {
+            color: #c1a47b;
+        }
+
+        .footer-description {
+            max-width: 290px;
+            color: #c4c6bc;
+            font-size: 12px;
+            line-height: 1.9;
+        }
+
+        .footer-title {
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 19px;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .footer-links a {
+            color: #c4c6bc;
+            font-size: 12px;
+            transition: color .2s;
+        }
+
+        .footer-links a:hover {
+            color: #d7bd98;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,.14);
+            padding-top: 22px;
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            color: #c4c6bc;
+            font-size: 11px;
+        }
+
+        @media (max-width: 1050px) {
+            .container {
+                width: calc(100% - 48px);
+            }
+
+            .nav {
+                gap: 18px;
+            }
+
+            .intro-grid {
+                gap: 35px;
+            }
+
+            .intro-image {
+                height: 410px;
+            }
+
+            .facility-grid {
+                gap: 17px;
+            }
+
+            .facility-image {
+                height: 230px;
+            }
+
+            .moments-grid {
+                gap: 40px;
+            }
+
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 760px) {
+            .header {
+                height: 73px;
+            }
+
+            .container {
+                width: calc(100% - 36px);
+            }
+
+            .mobile-toggle {
+                display: block;
+            }
+
+            .nav {
+                display: none;
+                position: absolute;
+                top: 73px;
+                left: 0;
+                right: 0;
+                padding: 25px;
+                background: var(--paper);
+                border-bottom: 1px solid var(--line);
+                flex-direction: column;
+                align-items: stretch;
+                gap: 22px;
+            }
+
+            .nav.open {
+                display: flex;
+            }
+
+            .nav a {
+                font-size: 14px;
+            }
+
+            .header .pill-button {
+                min-height: 41px;
+                padding: 0 16px;
+            }
+
+            .intro {
+                padding: 55px 0 65px;
+            }
+
+            .intro-grid {
+                grid-template-columns: 1fr;
+                gap: 35px;
+            }
+
+            .intro-image {
+                height: 410px;
+            }
+
+            .facility-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .facility-card:last-child {
+                grid-column: 1 / -1;
+            }
+
+            .facility-card:last-child .facility-image {
+                height: 300px;
+            }
+
+            .moments-grid {
+                grid-template-columns: 1fr;
+                gap: 35px;
+            }
+
+            .moments-image {
+                height: 380px;
+            }
+
+            .facilities {
+                padding: 70px 0;
+            }
+
+            .moments {
+                padding: 75px 0;
+            }
+
+            .cta-section {
+                padding-bottom: 75px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logo {
+                font-size: 24px;
+            }
+
+            .header .pill-button {
+                min-height: 39px;
+                padding: 0 13px;
+                font-size: 10px;
+            }
+
+            .intro {
+                padding-top: 45px;
+            }
+
+            .intro-title {
+                font-size: 46px;
+                letter-spacing: -1px;
+            }
+
+            .intro-description {
+                font-size: 13px;
+            }
+
+            .intro-image {
+                height: 320px;
+            }
+
+            .section-heading {
+                margin-bottom: 32px;
+            }
+
+            .section-heading p {
+                font-size: 13px;
+            }
+
+            .facility-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .facility-card:last-child {
+                grid-column: auto;
+            }
+
+            .facility-image,
+            .facility-card:last-child .facility-image {
+                height: 260px;
+            }
+
+            .facility-content {
+                padding: 23px;
+            }
+
+            .facility-content h3 {
+                font-size: 26px;
+            }
+
+            .facility-content p {
+                min-height: 0;
+            }
+
+            .moments-image {
+                height: 300px;
+            }
+
+            .cta {
+                padding: 60px 21px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 30px 18px;
+            }
+
+            .footer-grid > div:first-child {
+                grid-column: 1 / -1;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                line-height: 1.8;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                transition-duration: .01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="header">
+    <div class="container header-inner">
+
+        <a href="{% url 'landingpage' %}" class="logo">
+            HOTEL<span>.</span>
+        </a>
+
+        <nav class="nav" id="mainNav">
+            <a href="{% url 'landingpage' %}">Home</a>
+            <a href="{% url 'rooms' %}">Rooms</a>
+            <a href="{% url 'experiences' %}" class="active">Experiences</a>
+            <a href="{% url 'gallery' %}">Gallery</a>
+            <a href="{% url 'about' %}">About</a>
+            <a href="{% url 'contact' %}">Contact</a>
+        </nav>
+
+        <div style="display:flex;align-items:center;gap:13px">
+            <a href="{% url 'dashboard' %}" class="pill-button">
+                Book Your Stay
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 12h14M13 5l7 7-7 7"/>
+                </svg>
+            </a>
+
+            <button class="mobile-toggle" id="mobileToggle" aria-label="Open navigation" aria-expanded="false">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M3 7h18M3 12h18M3 17h18"/>
+                </svg>
+            </button>
+        </div>
+
+    </div>
+</header>
+
+
+<main>
+
+    <section class="intro">
+        <div class="container">
+
+            <div class="intro-grid">
+
+                <div>
+                    <div class="eyebrow">Beyond Accommodation</div>
+
+                    <h1 class="intro-title">
+                        Moments that<br>
+                        make a stay <em>special.</em>
+                    </h1>
+
+                    <p class="intro-description">
+                        Discover thoughtful spaces and memorable experiences.
+                        From moments of relaxation to exceptional dining,
+                        explore the experiences available throughout your stay.
+                    </p>
+
+                    <a href="#facilities" class="intro-link">
+                        Explore Our Facilities
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 5v14M5 12l7 7 7-7"/>
+                        </svg>
+                    </a>
+
+                    <div class="breadcrumb">
+                        <a href="{% url 'landingpage' %}">Home</a>
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="m9 18 6-6-6-6"/>
+                        </svg>
+                        <span>Experiences</span>
+                    </div>
+                </div>
+
+                <div class="intro-image">
+                    <img
+                        src="{% static 'images/Gemini_Generated_Image_nmgq1bnmgq1bnmgq.jpeg' %}"
+                        alt="Elegant hotel lobby"
+                        loading="eager"
+                    >
+                    <span class="image-caption">A warm welcome awaits</span>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+
+    <section class="facilities" id="facilities">
+        <div class="container">
+
+            <div class="section-heading">
+                <div class="eyebrow">Discover Our Facilities</div>
+                <h2>Designed around your experience</h2>
+                <p>
+                    Thoughtfully selected spaces where every moment
+                    invites you to relax, enjoy and feel at home.
+                </p>
+            </div>
+
+
+            <div class="facility-grid">
+
+                <article class="facility-card">
+                    <div class="facility-image">
+                        <img
+                            src="{% static 'images/Gemini_Generated_Image_d5gpofd5gpofd5gp.jpeg' %}"
+                            alt="Hotel swimming pool"
+                            loading="lazy"
+                        >
+                    </div>
+
+                    <div class="facility-content">
+                        <span class="facility-number">01 — RELAXATION</span>
+                        <h3>Swimming Pool</h3>
+                        <p>
+                            Enjoy a refreshing escape in an elegant
+                            pool environment designed for moments
+                            of calm and relaxation.
+                        </p>
+                        <a href="{% url 'contact' %}" class="facility-link">
+                            Find Out More
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M5 12h14M13 5l7 7-7 7"/>
+                            </svg>
+                        </a>
+                    </div>
+                </article>
+
+
+                <article class="facility-card">
+                    <div class="facility-image">
+                        <img
+                            src="{% static 'images/Gemini_Generated_Image_esgs51esgs51esgs.jpeg' %}"
+                            alt="Hotel fine dining restaurant"
+                            loading="lazy"
+                        >
+                    </div>
+
+                    <div class="facility-content">
+                        <span class="facility-number">02 — DINING</span>
+                        <h3>Restaurant</h3>
+                        <p>
+                            Discover an inviting dining atmosphere
+                            where carefully prepared dishes and
+                            refined surroundings come together.
+                        </p>
+                        <a href="{% url 'contact' %}" class="facility-link">
+                            Find Out More
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M5 12h14M13 5l7 7-7 7"/>
+                            </svg>
+                        </a>
+                    </div>
+                </article>
+
+
+                <article class="facility-card">
+                    <div class="facility-image">
+                        <img
+                            src="{% static 'images/Gemini_Generated_Image_gg82tvgg82tvgg82.jpeg' %}"
+                            alt="Hotel spa and wellness"
+                            loading="lazy"
+                        >
+                    </div>
+
+                    <div class="facility-content">
+                        <span class="facility-number">03 — WELLNESS</span>
+                        <h3>Spa & Wellness</h3>
+                        <p>
+                            Take a moment for yourself in a peaceful
+                            wellness environment created to inspire
+                            relaxation and balance.
+                        </p>
+                        <a href="{% url 'contact' %}" class="facility-link">
+                            Find Out More
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M5 12h14M13 5l7 7-7 7"/>
+                            </svg>
+                        </a>
+                    </div>
+                </article>
+
+            </div>
+
+        </div>
+    </section>
+
+
+    <section class="moments">
+        <div class="container">
+
+            <div class="moments-grid">
+
+                <div class="moments-image">
+                    <img
+                        src="{% static 'images/Gemini_Generated_Image_hdwgxphdwgxphdwg.jpeg' %}"
+                        alt="Hotel exterior and surroundings"
+                        loading="lazy"
+                    >
+                </div>
+
+                <div class="moments-copy">
+
+                    <div class="eyebrow">The Art of Hospitality</div>
+
+                    <h2>
+                        Every detail<br>
+                        matters.
+                    </h2>
+
+                    <p>
+                        A memorable stay is made of more than
+                        beautiful surroundings. It is the feeling
+                        of comfort, thoughtful attention and spaces
+                        that make every guest feel welcome.
+                    </p>
+
+                    <div class="moment-points">
+
+                        <div class="moment-point">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M5 12.5 9.5 17 19 7"/>
+                            </svg>
+                            Thoughtful hospitality
+                        </div>
+
+                        <div class="moment-point">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M5 12.5 9.5 17 19 7"/>
+                            </svg>
+                            Carefully designed spaces
+                        </div>
+
+                        <div class="moment-point">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M5 12.5 9.5 17 19 7"/>
+                            </svg>
+                            Memorable experiences
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+
+    <section class="cta-section">
+        <div class="container">
+
+            <div class="cta">
+                <div class="eyebrow">Your Next Experience</div>
+
+                <h2>
+                    Make room for<br>
+                    something memorable.
+                </h2>
+
+                <p>
+                    Explore our accommodation and plan
+                    a stay filled with comfort and
+                    thoughtful hospitality.
+                </p>
+
+                <a href="{% url 'rooms' %}" class="cta-button">
+                    Explore Rooms
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M5 12h14M13 5l7 7-7 7"/>
+                    </svg>
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+</main>
+
+
+<footer class="footer">
+    <div class="container">
+
+        <div class="footer-grid">
+
+            <div>
+                <div class="footer-logo">HOTEL<span>.</span></div>
+                <p class="footer-description">
+                    Thoughtful hospitality, beautifully designed
+                    spaces and memorable experiences for every guest.
+                </p>
+            </div>
+
+            <div>
+                <h3 class="footer-title">Explore</h3>
+                <div class="footer-links">
+                    <a href="{% url 'landingpage' %}">Home</a>
+                    <a href="{% url 'rooms' %}">Rooms & Suites</a>
+                    <a href="{% url 'experiences' %}">Experiences</a>
+                    <a href="{% url 'gallery' %}">Gallery</a>
+                </div>
+            </div>
+
+            <div>
+                <h3 class="footer-title">Discover</h3>
+                <div class="footer-links">
+                    <a href="{% url 'about' %}">About Us</a>
+                    <a href="{% url 'offers' %}">Special Offers</a>
+                    <a href="{% url 'contact' %}">Contact</a>
+                </div>
+            </div>
+
+            <div>
+                <h3 class="footer-title">Reservations</h3>
+                <div class="footer-links">
+                    <a href="{% url 'dashboard' %}">Book Your Stay</a>
+                    <a href="{% url 'contact' %}">Get in Touch</a>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <span>© 2026 HOTEL. All rights reserved.</span>
+            <span>Designed for exceptional stays.</span>
+        </div>
+
+    </div>
+</footer>
+
+
+<script>
+    const mobileToggle = document.getElementById('mobileToggle');
+    const mainNav = document.getElementById('mainNav');
+
+    mobileToggle.addEventListener('click', () => {
+        const isOpen = mainNav.classList.toggle('open');
+        mobileToggle.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    mainNav.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+            mainNav.classList.remove('open');
+            mobileToggle.setAttribute('aria-expanded', 'false');
+        });
+    });
+</script>
+
+<script>
+(function(){
+  if (window.__hotelLangLoaded) return;
+  window.__hotelLangLoaded = true;
+
+  const DICT = [
+    {en:"Home", uz:"Bosh sahifa", ru:"Главная"},
+    {en:"Rooms", uz:"Xonalar", ru:"Номера"},
+    {en:"Rooms & Suites", uz:"Xonalar va Suitlar", ru:"Номера и Люксы"},
+    {en:"Experiences", uz:"Imkoniyatlar", ru:"Впечатления"},
+    {en:"Gallery", uz:"Galereya", ru:"Галерея"},
+    {en:"About", uz:"Biz haqimizda", ru:"О нас"},
+    {en:"About Us", uz:"Biz haqimizda", ru:"О нас"},
+    {en:"Contact", uz:"Aloqa", ru:"Контакты"},
+    {en:"Offers", uz:"Takliflar", ru:"Предложения"},
+    {en:"Special Offers", uz:"Maxsus takliflar", ru:"Специальные предложения"},
+    {en:"Sign in", uz:"Kirish", ru:"Войти"},
+    {en:"Sign up", uz:"Ro'yxatdan o'tish", ru:"Регистрация"},
+    {en:"Dashboard", uz:"Kabinet", ru:"Кабинет"},
+    {en:"Sign out", uz:"Chiqish", ru:"Выйти"},
+    {en:"Explore", uz:"Sayt bo‘ylab", ru:"Навигация"},
+    {en:"Discover", uz:"Kashf eting", ru:"Откройте"},
+    {en:"Account", uz:"Hisob", ru:"Аккаунт"},
+    {en:"Get in touch", uz:"Bog‘lanish", ru:"Связаться"},
+    {en:"All rights reserved.", uz:"Barcha huquqlar himoyalangan.", ru:"Все права защищены."},
+    {en:"Designed for exceptional stays.", uz:"Ajoyib dam olish uchun yaratilgan.", ru:"Создано для исключительного отдыха."},
+    {en:"Account access", uz:"Hisobga kirish", ru:"Доступ к аккаунту"},
+    {en:"ACCOUNT ACCESS", uz:"HISOBGA KIRISH", ru:"ДОСТУП К АККАУНТУ"},
+    {en:"Enter your username and password to open your dashboard.", uz:"Kabinetga kirish uchun login va parolni kiriting.", ru:"Введите логин и пароль, чтобы открыть кабинет."},
+    {en:"Username", uz:"Login", ru:"Логин"},
+    {en:"USERNAME", uz:"LOGIN", ru:"ЛОГИН"},
+    {en:"Password", uz:"Parol", ru:"Пароль"},
+    {en:"PASSWORD", uz:"PAROL", ru:"ПАРОЛЬ"},
+    {en:"Enter your username", uz:"Loginni kiriting", ru:"Введите логин"},
+    {en:"Enter your password", uz:"Parolni kiriting", ru:"Введите пароль"},
+    {en:"SIGN IN", uz:"KIRISH", ru:"ВОЙТИ"},
+    {en:"Don’t have an account?", uz:"Hisobingiz yo‘qmi?", ru:"Нет аккаунта?"},
+    {en:"Don't have an account?", uz:"Hisobingiz yo‘qmi?", ru:"Нет аккаунта?"},
+    {en:"← Back to home", uz:"← Bosh sahifaga", ru:"← На главную"},
+    {en:"WELCOME BACK", uz:"XUSH KELIBSIZ", ru:"С ВОЗВРАЩЕНИЕМ"},
+    {en:"Welcome back", uz:"Xush kelibsiz", ru:"С возвращением"},
+    {en:"Sign in to manage your reservations and continue planning a more considered stay.", uz:"Bronlaringizni boshqarish va sayohatni rejalashtirish uchun kiring.", ru:"Войдите, чтобы управлять бронями и планировать поездку."},
+    {en:"Join us", uz:"Bizga qo‘shiling", ru:"Присоединяйтесь"},
+    {en:"JOIN US", uz:"BIZGA QO‘SHILING", ru:"ПРИСОЕДИНЯЙТЕСЬ"},
+    {en:"Save your details, explore rooms and manage your stays from one calm place.", uz:"Ma’lumotlarni saqlang, xonalarni ko‘ring va bronlarni bir joydan boshqaring.", ru:"Сохраните данные, выбирайте номера и управляйте бронями из одного места."},
+    {en:"New guest", uz:"Yangi mehmon", ru:"Новый гость"},
+    {en:"NEW GUEST", uz:"YANGI MEHMON", ru:"НОВЫЙ ГОСТЬ"},
+    {en:"Create account", uz:"Hisob yaratish", ru:"Создать аккаунт"},
+    {en:"CREATE ACCOUNT", uz:"HISOB YARATISH", ru:"СОЗДАТЬ АККАУНТ"},
+    {en:"Fill in the information below to create your account.", uz:"Hisob yaratish uchun quyidagi ma’lumotlarni to‘ldiring.", ru:"Заполните данные ниже, чтобы создать аккаунт."},
+    {en:"First name", uz:"Ism", ru:"Имя"},
+    {en:"FIRST NAME", uz:"ISM", ru:"ИМЯ"},
+    {en:"Last name", uz:"Familiya", ru:"Фамилия"},
+    {en:"LAST NAME", uz:"FAMILIYA", ru:"ФАМИЛИЯ"},
+    {en:"Email", uz:"Email", ru:"Email"},
+    {en:"EMAIL", uz:"EMAIL", ru:"EMAIL"},
+    {en:"Confirm password", uz:"Parolni tasdiqlang", ru:"Подтвердите пароль"},
+    {en:"CONFIRM PASSWORD", uz:"PAROLNI TASDIQLANG", ru:"ПОДТВЕРДИТЕ ПАРОЛЬ"},
+    {en:"Your name", uz:"Ismingiz", ru:"Ваше имя"},
+    {en:"Choose a username", uz:"Login tanlang", ru:"Придумайте логин"},
+    {en:"Create a password", uz:"Parol yarating", ru:"Придумайте пароль"},
+    {en:"Already have an account?", uz:"Hisobingiz bormi?", ru:"Уже есть аккаунт?"},
+    {en:"Personal account", uz:"Shaxsiy kabinet", ru:"Личный кабинет"},
+    {en:"PERSONAL ACCOUNT", uz:"SHAXSIY KABINET", ru:"ЛИЧНЫЙ КАБИНЕТ"},
+    {en:"My Bookings", uz:"Bronlarim", ru:"Мои брони"},
+    {en:"Bronlarim", uz:"Bronlarim", ru:"Мои брони"},
+    {en:"Payments", uz:"To‘lovlar", ru:"Платежи"},
+    {en:"To‘lovlar", uz:"To‘lovlar", ru:"Платежи"},
+    {en:"To'lovlar", uz:"To‘lovlar", ru:"Платежи"},
+    {en:"Profile", uz:"Profil", ru:"Профиль"},
+    {en:"Profil", uz:"Profil", ru:"Профиль"},
+    {en:"Chiqish", uz:"Chiqish", ru:"Выйти"},
+    {en:"View", uz:"Ko‘rish", ru:"Смотреть"},
+    {en:"Ko‘rish", uz:"Ko‘rish", ru:"Смотреть"},
+    {en:"Ko'rish", uz:"Ko‘rish", ru:"Смотреть"},
+    {en:"Pay", uz:"To‘lash", ru:"Оплатить"},
+    {en:"To‘lash", uz:"To‘lash", ru:"Оплатить"},
+    {en:"To'lash", uz:"To‘lash", ru:"Оплатить"},
+    {en:"Delete", uz:"O‘chirish", ru:"Удалить"},
+    {en:"O‘chirish", uz:"O‘chirish", ru:"Удалить"},
+    {en:"O'chirish", uz:"O‘chirish", ru:"Удалить"},
+    {en:"No bookings yet.", uz:"Hali bronlar yo‘q.", ru:"Броней пока нет."},
+    {en:"Hali bronlar yo‘q.", uz:"Hali bronlar yo‘q.", ru:"Броней пока нет."},
+    {en:"Book this room", uz:"Xonani bron qilish", ru:"Забронировать номер"},
+    {en:"Xonani bron qilish", uz:"Xonani bron qilish", ru:"Забронировать номер"},
+    {en:"Book now", uz:"Bron qilish", ru:"Забронировать"},
+    {en:"Bron qilish", uz:"Bron qilish", ru:"Забронировать"},
+    {en:"Check in", uz:"Kelish sanasi", ru:"Заезд"},
+    {en:"Check out", uz:"Ketish sanasi", ru:"Выезд"},
+    {en:"Kelish sanasi", uz:"Kelish sanasi", ru:"Заезд"},
+    {en:"Ketish sanasi", uz:"Ketish sanasi", ru:"Выезд"},
+    {en:"Choose date", uz:"Sanani tanlang", ru:"Выберите дату"},
+    {en:"Sanani tanlang", uz:"Sanani tanlang", ru:"Выберите дату"},
+    {en:"Room details", uz:"Xona haqida", ru:"О номере"},
+    {en:"Xona haqida", uz:"Xona haqida", ru:"О номере"},
+    {en:"/ night", uz:"/ kecha", ru:"/ ночь"},
+    {en:"/ kecha", uz:"/ kecha", ru:"/ ночь"},
+    {en:"Capacity", uz:"Sig‘im", ru:"Вместимость"},
+    {en:"Sig‘im", uz:"Sig‘im", ru:"Вместимость"},
+    {en:"Area", uz:"Maydon", ru:"Площадь"},
+    {en:"Maydon", uz:"Maydon", ru:"Площадь"},
+    {en:"Bed", uz:"Karavot", ru:"Кровать"},
+    {en:"Karavot", uz:"Karavot", ru:"Кровать"},
+    {en:"Breakfast", uz:"Nonushta", ru:"Завтрак"},
+    {en:"Nonushta", uz:"Nonushta", ru:"Завтрак"},
+    {en:"Included", uz:"Kiritilgan", ru:"Включён"},
+    {en:"Kiritilgan", uz:"Kiritilgan", ru:"Включён"},
+    {en:"2 kishi", uz:"2 kishi", ru:"2 гостя"},
+    {en:"32 m²", uz:"32 m²", ru:"32 м²"},
+    {en:"← Back to Dashboard", uz:"← Dashboardga qaytish", ru:"← Назад в кабинет"},
+    {en:"← Dashboardga qaytish", uz:"← Dashboardga qaytish", ru:"← Назад в кабинет"}
+  ];
+
+  const map = {};
+  DICT.forEach(item => {
+    ['en','uz','ru'].forEach(k => {
+      if (item[k]) map[item[k].trim().toLowerCase()] = item;
+    });
+  });
+
+  window.__translatePage = function(lang) {
+    if (!lang) return;
+    document.documentElement.lang = lang;
+
+    // Special auth visual headings
+    const visualH2 = document.querySelector('.auth-visual-copy h2');
+    if (visualH2) {
+      const txt = visualH2.textContent.toLowerCase();
+      if (txt.includes('next stay') || txt.includes('safaringiz')) {
+        visualH2.innerHTML = lang === 'en' ? 'Your next stay<br>is <em>waiting.</em>'
+          : lang === 'ru' ? 'Ваша следующая поездка<br><em>ждёт.</em>'
+          : 'Keyingi safaringiz<br><em>sizni kutmoqda.</em>';
+      } else if (txt.includes('create') || txt.includes('account') || txt.includes('hisob')) {
+        visualH2.innerHTML = lang === 'en' ? 'Create your<br><em>account.</em>'
+          : lang === 'ru' ? 'Создайте свой<br><em>аккаунт.</em>'
+          : 'Hisobingizni<br><em>yarating.</em>';
+      }
+    }
+
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+      acceptNode(node) {
+        const p = node.parentNode;
+        if (!p) return NodeFilter.FILTER_REJECT;
+        const tag = p.tagName;
+        if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'NOSCRIPT') return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+
+    nodes.forEach(node => {
+      const raw = node.nodeValue;
+      const trimmed = raw.trim();
+      if (!trimmed) return;
+
+      const low = trimmed.toLowerCase();
+      if (map[low] && map[low][lang] !== undefined) {
+        const leading = raw.match(/^\s*/)[0];
+        const trailing = raw.match(/\s*$/)[0];
+        node.nodeValue = leading + map[low][lang] + trailing;
+        return;
+      }
+
+      const welcomeMatch = trimmed.match(/^(?:Xush kelibsiz|Welcome|Добро пожаловать)[,\s]+(.+?)[!]?$/i);
+      if (welcomeMatch) {
+        const uname = welcomeMatch[1].replace(/!$/,'').trim();
+        const rep = lang === 'en' ? 'Welcome, ' + uname + '!'
+          : lang === 'ru' ? 'Добро пожаловать, ' + uname + '!'
+          : 'Xush kelibsiz, ' + uname + '!';
+        node.nodeValue = raw.replace(trimmed, rep);
+      }
+    });
+
+    document.querySelectorAll('input[placeholder], textarea[placeholder]').forEach(el => {
+      const ph = el.getAttribute('placeholder');
+      if (!ph) return;
+      const entry = map[ph.trim().toLowerCase()];
+      if (entry && entry[lang]) el.setAttribute('placeholder', entry[lang]);
+    });
+
+    document.querySelectorAll('input[type="submit"], input[type="button"]').forEach(el => {
+      const val = el.value;
+      if (!val) return;
+      const entry = map[val.trim().toLowerCase()];
+      if (entry && entry[lang]) el.value = entry[lang];
+    });
+
+    document.querySelectorAll('.lang-btn').forEach(b => {
+      b.classList.toggle('active', b.dataset.lang === lang);
+    });
+
+    try { localStorage.setItem('hotel_lang', lang); } catch(e) {}
+  };
+
+  let lang = 'uz';
+  try { lang = localStorage.getItem('hotel_lang') || 'uz'; } catch(e) {}
+
+  document.addEventListener('DOMContentLoaded', function() {
+    window.__translatePage(lang);
+  });
+
+  // Also run immediately if DOM already loaded
+  if (document.readyState !== 'loading') {
+    window.__translatePage(lang);
+  }
+
+  document.addEventListener('click', function(e) {
+    const btn = e.target.closest('.lang-btn, .language-option, [data-lang]');
+    if (!btn) return;
+    const targetLang = btn.dataset.lang || btn.dataset.languageOption;
+    if (targetLang) {
+      window.__translatePage(targetLang);
+    }
+  });
+})();
+</script>
+</body>
+</html>

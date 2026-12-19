@@ -1,0 +1,58 @@
+﻿{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Bronlarim | HOTEL{% endblock %}
+
+{% block extra_css %}
+.ud-wrap { display:flex; gap:24px; padding:36px 0 80px; }
+.ud-side { width:230px; flex-shrink:0; background:#2f372b; color:#fff; border-radius:18px; padding:20px 14px; height:fit-content; }
+.ud-side a { display:block; padding:11px 14px; border-radius:10px; color:rgba(255,255,255,.8); font-size:13px; margin-bottom:6px; }
+.ud-side a:hover, .ud-side a.active { background:#626c58; color:#fff; }
+.ud-main { flex:1; min-width:0; }
+.ud-main h1 { font-family:var(--serif); font-size:36px; font-weight:400; margin-bottom:20px; }
+.b-item { display:flex; justify-content:space-between; align-items:center; padding:20px; border:1px solid var(--line); border-radius:16px; background:#fff; margin-bottom:14px; flex-wrap:wrap; gap:14px; }
+.b-info h3 { font-family:var(--serif); font-size:24px; font-weight:400; margin:0 0 6px; }
+.b-info p { color:var(--muted); font-size:13px; margin:0; }
+.b-actions { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+.btn-sm { min-height:38px; padding:0 16px; font-size:11px; }
+.btn-danger { background:#9a3b3b; }
+.btn-danger:hover { background:#7d2e2e; }
+.badge-paid { display:inline-block; padding:6px 14px; border-radius:999px; background:#eef4ea; color:#3c6e47; font-size:12px; font-weight:700; }
+@media (max-width:900px) { .ud-wrap { flex-direction:column; } .ud-side { width:100%; display:flex; overflow-x:auto; gap:6px; } .ud-side a { margin:0; white-space:nowrap; } }
+{% endblock %}
+
+{% block content %}
+<div class="container ud-wrap">
+  <aside class="ud-side">
+    <a href="{% url 'dashboard' %}">Xonalar</a>
+    <a href="{% url 'my_bookings' %}" class="active">Bronlarim</a>
+    <a href="{% url 'payments' %}">To'lovlar</a>
+    <a href="{% url 'profile' %}">Profil</a>
+    <a href="{% url 'user_logout' %}" class="logout-link">Chiqish</a>
+  </aside>
+
+  <div class="ud-main">
+    <h1>Bronlarim</h1>
+
+    {% for b in bookings %}
+      <div class="b-item">
+        <div class="b-info">
+          <h3>{{ b.room }}</h3>
+          <p>{{ b.date }}{% if b.check_out %} — {{ b.check_out }}{% endif %} · ${{ b.price }}</p>
+        </div>
+        <div class="b-actions">
+          {% if b.paid %}
+            <span class="badge-paid">To'langan</span>
+          {% else %}
+            <a href="{% url 'pay_booking' b.id %}" class="button btn-sm">To'lash</a>
+          {% endif %}
+          <a href="{% url 'room_detail' b.room_id %}" class="button button-outline btn-sm">Ko'rish</a>
+          <a href="{% url 'delete_booking' b.id %}" class="button btn-danger btn-sm" onclick="return confirm('Bronni o\'chirishni xohlaysizmi?')">O'chirish</a>
+        </div>
+      </div>
+    {% empty %}
+      <p style="color:var(--muted);">Hali bronlar yo'q.</p>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

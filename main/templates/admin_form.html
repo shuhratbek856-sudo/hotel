@@ -1,0 +1,28 @@
+﻿{% extends "admin_base.html" %}
+{% block title %}{% if bron %}Tahrirlash{% else %}Yangi bron{% endif %} | Admin{% endblock %}
+{% block content %}
+<h1>{% if bron %}Bronni tahrirlash{% else %}Yangi bron qo'shish{% endif %}</h1>
+<p class="sub">Xona nomi va sanani kiriting.</p>
+
+<div class="card" style="max-width:520px;">
+    <form method="post">
+        {% csrf_token %}
+        <div class="form-field">
+            <label for="room">Xona nomi</label>
+            <input type="text" id="room" name="room" value="{{ bron.room|default:'' }}" placeholder="Masalan: Deluxe Room" required>
+        </div>
+        <div class="form-field">
+            <label for="date">Kelish sanasi</label>
+            <input type="date" id="date" name="date" value="{{ bron.date|date:'Y-m-d' }}" required>
+        </div>
+        <div class="form-field">
+            <label for="check_out">Ketish sanasi (ixtiyoriy)</label>
+            <input type="date" id="check_out" name="check_out" value="{{ bron.check_out|date:'Y-m-d' }}">
+        </div>
+        <div class="actions">
+            <button type="submit" class="btn">Saqlash</button>
+            <a href="{% url 'admin_korish' %}" class="btn btn-outline">Bekor qilish</a>
+        </div>
+    </form>
+</div>
+{% endblock %}
